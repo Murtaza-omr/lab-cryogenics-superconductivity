@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 48 — Cryogenic Engineering & Superconductivity Lab"
+abstract: "Interactive bilingual university lab: Carnot refrigerator COP and two-stage cascade at user relative efficiency applied per stage; dewar heat leak from support conduction, equal-emissivity surfaces/shields radiation Qrad=sigma*A*(Th^4-Tc^4)/[(N+1)(2/eps-1)], and simplified user-coefficient residual gas, with boil-off and inventory depletion for labelled approximate N2/He/H2/O2 properties; MLI heat at user effective conductivity with two-thickness comparison; labelled simplified Linde/Joule-Thomson liquid fraction from user-entered enthalpies h1,h2,hf,hg, consistency h2>=hg and qcold>0 (no real-fluid values claimed) and labelled ideal isothermal compression work; effectiveness-NTU recuperator with correct counterflow, parallel-flow and balanced relations; labelled approximate superconductor materials (NbTi, Nb3Sn, YBCO) with Bc2(T) parabolic and linear Jc educational approximations, critical current, stored magnet energy and field energy density (quench warning is a risk indicator, not a prediction); cooldown energy/time/liquid-nitrogen estimate at user average cp; strict cooldown CSV (time_s,temp_K) with exponential fit centred on first point (A at t0) by ln(T-Tbath) regression, Tbath assumed not fitted, and a labelled synthetic sample; CSV/JSON export with unit, source and validity. Educational simplified/approximate models only; not safety, pressure, oxygen or magnet-protection design."
+authors:
+  - given-names: "Mortada"
+    family-names: "Frank Walter"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://murtaza-omr.github.io/lab-cryogenics-superconductivity/"
+repository-code: "https://github.com/Murtaza-omr/lab-cryogenics-superconductivity"
+license: MIT
+keywords:
+  - cryogenic engineering
+  - superconductivity
+  - Carnot refrigerator
+  - dewar boil-off
+  - multilayer insulation
+  - Joule-Thomson liquefaction
+  - effectiveness-NTU
+  - MURTAZA ENGINEERING & TECHNOLOGY LABS

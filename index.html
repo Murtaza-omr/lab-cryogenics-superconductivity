@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="cryogenics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 48 — مختبر هندسة التبريد العميق والموصلية الفائقة | Cryogenic Engineering &amp; Superconductivity Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ef4444%27/%3E%3Ccircle cx=%2736%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3Ccircle cx=%2764%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive bilingual university lab: Carnot refrigerator and staging, dewar heat leak (support conduction, equal-emissivity shielded radiation Qrad=σA(Th^4-Tc^4)/[(N+1)(2/ε−1)], simplified residual gas) and boil-off, MLI effective conductivity, simplified Linde/Joule-Thomson liquefaction from user enthalpies, effectiveness-NTU recuperator, labelled superconductor Bc2/Jc approximations and magnet energy, cooldown estimate, strict cooldown CSV exponential fit. Educational labelled models; not safety, pressure, oxygen or magnet design.">
+<style>
+:root{--bg:#050914;--bg2:#0a1122;--card:rgba(16,26,48,.78);--card2:rgba(20,34,62,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--ice:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--rad:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--txt);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));z-index:60}
+#mzGlow{position:fixed;left:0;top:0;transform:translate(-400px,-400px);width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(125,211,252,.16),transparent 65%);z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+a{color:var(--ice)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(10,18,36,.72);backdrop-filter:blur(14px) saturate(1.4)}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.92rem}
+.brand b{background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{text-decoration:none;color:var(--txt);font-size:.82rem;padding:9px 12px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:rgba(125,211,252,.07)}
+.nav a:hover{background:rgba(125,211,252,.18)}
+.btn{cursor:pointer;border:1px solid var(--line);color:#04121f;font-weight:800;padding:9px 16px;border-radius:12px;background:linear-gradient(120deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:btnflow 5s linear infinite;position:relative;overflow:hidden;font-size:.95rem;min-height:44px}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:rgba(125,211,252,.1);color:var(--txt);animation:none}
+@keyframes btnflow{to{background-position:220% 0}}
+.hero{margin-top:16px;border-radius:22px;padding:22px 18px 16px;position:relative;background:linear-gradient(var(--card2),var(--card2)) padding-box,conic-gradient(from var(--mz-ang,0deg),var(--em),var(--ice),var(--vio),var(--em)) border-box;border:2px solid transparent;backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:spinborder 9s linear infinite}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinborder{to{--mz-ang:360deg}}
+.labtag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.06em;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(52,211,153,.12)}
+h1{font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.25;margin:12px 0 6px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleflow 7s linear infinite;filter:drop-shadow(0 0 18px rgba(125,211,252,.25))}
+@keyframes titleflow{to{background-position:220% 0}}
+.sub{color:var(--mut);max-width:75ch}
+.mz-scene{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 40%,rgba(125,211,252,.14),rgba(5,9,20,.65))}
+.heroacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.heroacts a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.card{margin-top:18px;border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:var(--card);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 36px rgba(0,0,0,.35);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:btnflow 6s linear infinite}
+.card:hover{box-shadow:0 16px 44px rgba(52,211,153,.18)}
+h2{margin:2px 0 8px;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+h2 .ic{width:30px;height:30px;flex:0 0 auto;color:var(--ice);animation:icfloat 3.2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(125,211,252,.55))}
+@keyframes icfloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+.desc{color:var(--mut);margin:4px 0 12px}
+.eq{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;background:rgba(5,9,20,.55);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;direction:ltr;text-align:left;unicode-bidi:plaintext}
+html[dir="rtl"] .eq{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.field label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.field .unit{color:var(--ice);font-size:.78rem}
+input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(5,9,20,.6);color:var(--txt);font-size:1rem;min-height:44px}
+input.invalid,textarea.invalid{border-color:var(--red);box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.out{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(125,211,252,.06);position:relative;overflow:hidden}
+.out .lab{font-size:.8rem;color:var(--mut)}
+.out .val{font-size:1.25rem;font-weight:800;background:linear-gradient(90deg,var(--em),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.out .unit{font-size:.78rem;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(52,211,153,.1),rgba(167,139,250,.08));position:relative;overflow:hidden;animation:kpipulse 4s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.3s}.kpi:nth-child(3n+1){animation-delay:.6s}
+@keyframes kpipulse{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 18px rgba(52,211,153,.28)}}
+.kpi .lab{font-size:.78rem;color:var(--mut)}.kpi .val{font-size:1.35rem;font-weight:800}
+.kpi .unit{font-size:.75rem;color:var(--ice)}
+canvas.chart{width:100%;height:280px;display:block;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,9,20,.5)}
+.warn{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:.9rem;display:none}
+.warn.show{display:block}
+.warn.err{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.55)}
+.warn.note{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5)}
+.log{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(5,9,20,.45);max-height:190px;overflow:auto}
+.log h3{margin:0 0 6px;font-size:.95rem}.log ul{margin:0;padding-inline-start:18px;color:var(--mut);font-size:.88rem}
+textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:var(--rad);padding:16px;background:var(--card);color:var(--mut)}
+footer a{font-weight:700}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 55%,#991b1b);cursor:pointer;z-index:80;box-shadow:0 10px 28px rgba(239,68,68,.45);animation:sabbob 3s ease-in-out infinite}
+@keyframes sabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#sabBtn .eye{position:absolute;top:22px;width:13px;height:17px;border-radius:50%;background:#fff;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .eye::after{content:"";position:absolute;left:3.5px;top:5px;width:6px;height:8px;border-radius:50%;background:#111827;transform:translate(var(--px,0),var(--py,0))}
+#sabPanel{position:fixed;bottom:92px;inset-inline-end:14px;width:min(390px,calc(100vw - 28px));max-height:min(560px,78vh);display:none;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:rgba(10,18,36,.96);backdrop-filter:blur(16px);z-index:81;box-shadow:0 22px 55px rgba(0,0,0,.55)}
+#sabPanel.open{display:flex}
+#sabPanel header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:800}
+#sabMsgs{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.msg{padding:9px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:rgba(52,211,153,.2)}
+.msg.sab{align-self:flex-start;background:rgba(125,211,252,.13)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.chip{cursor:pointer;border:1px solid var(--line);background:rgba(167,139,250,.14);color:var(--txt);border-radius:999px;padding:7px 11px;font-size:.82rem;min-height:36px}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(5,9,20,.6);color:var(--txt);min-height:44px}
+.synth{display:inline-block;font-size:.78rem;font-weight:800;color:#04121f;background:var(--amber);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.outs{grid-template-columns:1fr 1fr}.mz-scene{height:250px}canvas.chart{height:230px}h2{font-size:1.12rem}}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:90;background:var(--amber);color:#111;padding:10px 16px;border-radius:10px;font-weight:800;transition:top .2s}
+.skip:focus{top:12px}
+.grid>*,.outs>*,.kpis>*{min-width:0}
+.desc,.eq,.warn,.msg,.out,.kpi{overflow-wrap:anywhere}
+.chart-sum{color:var(--mut);font-size:.88rem;margin:8px 0 0}
+.nav a{min-height:44px}.chip{min-height:44px}
+#sabPanel{max-height:min(560px,calc(100dvh - 110px));min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+#sabMsgs{min-height:0}
+#sabInput{font-size:16px;min-width:0}
+@media (max-width:420px){.kpis,.grid,.outs{grid-template-columns:1fr}.wrap{padding:10px 10px 90px}.hero{padding:16px 12px 12px}.card{padding:14px 12px}}
+@media (forced-colors:active){.card,.hero,.kpi,.out,.btn,.nav a,#sabPanel{border:1px solid CanvasText;background:Canvas;color:CanvasText}.btn,.chip{forced-color-adjust:none}h1,.out .val,.brand b{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}a{color:LinkText}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow"></div>
+<a class="skip" href="#dashboard" data-ar="تخطَّ إلى لوحة التحكم" data-en="Skip to dashboard">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<div class="topbar"><div class="brand"><b>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</b><br><span data-ar="Developer: MURTAZA — المطور مرتضى / Developer Mortada" data-en="Developer: MURTAZA — المطور مرتضى / Developer Mortada">Developer: MURTAZA — المطور مرتضى / Developer Mortada</span></div><nav class="nav" data-ar-aria="أقسام المختبر" data-en-aria="Lab sections" aria-label="أقسام المختبر"><a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a><a href="#carnot" data-ar="كارنو" data-en="Carnot">كارنو</a><a href="#dewar" data-ar="الديوار" data-en="Dewar">الديوار</a><a href="#mli" data-ar="MLI" data-en="MLI">MLI</a><a href="#liq" data-ar="الإسالة" data-en="Liquefaction">الإسالة</a><a href="#hx" data-ar="المبادل" data-en="Exchanger">المبادل</a><a href="#sc" data-ar="الموصل الفائق" data-en="Superconductor">الموصل الفائق</a><a href="#cool" data-ar="التبريد الابتدائي" data-en="Cooldown">التبريد الابتدائي</a><a href="#csv" data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</a><a href="#limits" data-ar="الحدود والمراجع" data-en="Limits &amp; references">الحدود والمراجع</a><a href="#export" data-ar="التصدير" data-en="Export">التصدير</a></nav></div>
+<header class="hero"><span class="labtag" data-ar="LAB 48 · مختبر جامعي تفاعلي" data-en="LAB 48 · Interactive university lab">LAB 48 · مختبر جامعي تفاعلي</span><h1 data-ar="مختبر هندسة التبريد العميق والموصلية الفائقة" data-en="Cryogenic Engineering &amp; Superconductivity Lab">مختبر هندسة التبريد العميق والموصلية الفائقة</h1><p class="sub" data-ar="ثلاجة كارنو ومراحلها، تسرب حرارة الديوار وتبخره، عزل MLI، إسالة جول–طومسون مبسطة موسومة، مبادل ε-NTU، موصل فائق بتقريبات موسومة، تبريد ابتدائي، وملاءمة أسية لبيانات تبريد CSV صارمة. كل نموذج مبسّط موسوم بحدوده — تعليمي فقط، ليس تصميم سلامة أو ضغط أو أكسجين أو مغناطيس." data-en="Carnot refrigerator and staging, dewar heat leak and boil-off, MLI insulation, labelled simplified Joule–Thomson liquefaction, ε-NTU recuperator, labelled superconductor approximations, cooldown, and strict exponential fitting of cooldown CSV data. Every simplified model is labelled with its limits — educational only, not safety, pressure, oxygen or magnet design.">ثلاجة كارنو ومراحلها، تسرب حرارة الديوار وتبخره، عزل MLI، إسالة جول–طومسون مبسطة موسومة، مبادل ε-NTU، موصل فائق بتقريبات موسومة، تبريد ابتدائي، وملاءمة أسية لبيانات تبريد CSV صارمة. كل نموذج مبسّط موسوم بحدوده — تعليمي فقط، ليس تصميم سلامة أو ضغط أو أكسجين أو مغناطيس.</p><canvas class="mz-scene" id="heroScene" role="img" data-ar-aria="مشهد تخطيطي متحرك (ليس قياساً): ديوار نيتروجين سائل نحو 77.4K يغلي وفقاعات وندف ثلج وقرص YBCO ‏(Tc≈92K) يرفعه مغناطيس موصل فائق" data-en-aria="Schematic animated scene (not a measurement): a liquid-nitrogen dewar near 77.4 K boiling with bubbles and snowflakes, and a YBCO disc (Tc≈92 K) levitated by a superconducting magnet" aria-label="مشهد تخطيطي متحرك (ليس قياساً): ديوار نيتروجين سائل نحو 77.4K يغلي وفقاعات وندف ثلج وقرص YBCO ‏(Tc≈92K) يرفعه مغناطيس موصل فائق"></canvas><div class="heroacts"><button class="btn" id="langBtn" type="button" data-ar="English" data-en="العربية">English</button><a class="btn ghost" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a><a class="btn ghost" href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-ar="منصة المطور مرتضى" data-en="Developer Mortada platform">منصة المطور مرتضى</a><a class="btn ghost" href="#dashboard" data-ar="إلى لوحة التحكم" data-en="To the dashboard">إلى لوحة التحكم</a></div></header>
+<main id="main" tabindex="-1">
+<section class="card" id="dashboard" tabindex="-1"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg><span data-ar="لوحة التحكم الحية — ١٨ مؤشراً محسوباً" data-en="Live dashboard — 18 computed indicators">لوحة التحكم الحية — ١٨ مؤشراً محسوباً</span></h2><p class="desc" data-ar="كل مؤشر محسوب الآن من مدخلات الوحدات أدناه؛ غيّر أي قيمة فتتحدث اللوحة والرسم فوراً. الرسم: COP كارنو وCOP الفعلي أحادي المرحلة مقابل حرارة الخزان البارد Tc (مقياس لوغاريتمي)، والنقطة المضيئة هي Tc الحالية." data-en="Every indicator is computed now from the module inputs below; change any value and the dashboard and chart update immediately. Chart: Carnot COP and single-stage actual COP versus cold-reservoir temperature Tc (log scale), with the glowing point at the current Tc.">كل مؤشر محسوب الآن من مدخلات الوحدات أدناه؛ غيّر أي قيمة فتتحدث اللوحة والرسم فوراً. الرسم: COP كارنو وCOP الفعلي أحادي المرحلة مقابل حرارة الخزان البارد Tc (مقياس لوغاريتمي)، والنقطة المضيئة هي Tc الحالية.</p><div class="kpis"><div class="kpi"><div class="lab" data-ar="COP كارنو" data-en="Carnot COP">COP كارنو</div><div><span class="val" id="kCopC">—</span> <span class="unit">—</span></div></div><div class="kpi"><div class="lab" id="kCopALab" data-ar="COP الفعلي (مرحلتان)" data-en="Actual COP (two-stage)">COP الفعلي (مرحلتان)</div><div><span class="val" id="kCopA">—</span> <span class="unit">—</span></div></div><div class="kpi"><div class="lab" data-ar="قدرة الإدخال" data-en="Input power">قدرة الإدخال</div><div><span class="val" id="kWin">—</span> <span class="unit">W</span></div></div><div class="kpi"><div class="lab" data-ar="الحرارة المرفوضة" data-en="Rejected heat">الحرارة المرفوضة</div><div><span class="val" id="kQrej">—</span> <span class="unit">W</span></div></div><div class="kpi"><div class="lab" data-ar="تسرب حرارة الديوار" data-en="Dewar heat leak">تسرب حرارة الديوار</div><div><span class="val" id="kDewarQ">—</span> <span class="unit">W</span></div></div><div class="kpi"><div class="lab" data-ar="التبخر اليومي" data-en="Boil-off">التبخر اليومي</div><div><span class="val" id="kBoil">—</span> <span class="unit" data-ar="لتر/يوم" data-en="L/day">لتر/يوم</span></div></div><div class="kpi"><div class="lab" data-ar="زمن نفاد المخزون" data-en="Inventory depletion">زمن نفاد المخزون</div><div><span class="val" id="kDepl">—</span> <span class="unit" data-ar="يوم" data-en="day">يوم</span></div></div><div class="kpi"><div class="lab" data-ar="حرارة MLI عند السماكة t1" data-en="MLI heat at thickness t1">حرارة MLI عند السماكة t1</div><div><span class="val" id="kMliQ">—</span> <span class="unit">W</span></div></div><div class="kpi"><div class="lab" data-ar="كسر السائل JT" data-en="JT liquid fraction">كسر السائل JT</div><div><span class="val" id="kLiqY">—</span> <span class="unit">%</span></div></div><div class="kpi"><div class="lab" data-ar="عمل الضغط النوعي" data-en="Specific compression work">عمل الضغط النوعي</div><div><span class="val" id="kJtW">—</span> <span class="unit">kJ/kg</span></div></div><div class="kpi"><div class="lab" data-ar="حرارة المبادل" data-en="Exchanger duty">حرارة المبادل</div><div><span class="val" id="kHxQ">—</span> <span class="unit">W</span></div></div><div class="kpi"><div class="lab" data-ar="فعالية المبادل ε" data-en="Exchanger effectiveness ε">فعالية المبادل ε</div><div><span class="val" id="kHxEps">—</span> <span class="unit">—</span></div></div><div class="kpi"><div class="lab" data-ar="هامش إلى Tc (‏Tc − T، ليس Tcs)" data-en="Margin to Tc (Tc − T, not Tcs)">هامش إلى Tc (‏Tc − T، ليس Tcs)</div><div><span class="val" id="kMargin">—</span> <span class="unit">K</span></div></div><div class="kpi"><div class="lab" data-ar="Bc2(T) التقريبي" data-en="Approx. Bc2(T)">Bc2(T) التقريبي</div><div><span class="val" id="kBc2">—</span> <span class="unit">T</span></div></div><div class="kpi"><div class="lab" data-ar="التيار الحرج التقريبي Ic ≈" data-en="Approx. critical current Ic ≈">التيار الحرج التقريبي Ic ≈</div><div><span class="val" id="kIc">—</span> <span class="unit">A</span></div></div><div class="kpi"><div class="lab" data-ar="طاقة المغناطيس المخزنة" data-en="Stored magnet energy">طاقة المغناطيس المخزنة</div><div><span class="val" id="kEst">—</span> <span class="unit">kJ</span></div></div><div class="kpi"><div class="lab" data-ar="طاقة تبريد ابتدائي تقديرية" data-en="Estimated cooldown energy">طاقة تبريد ابتدائي تقديرية</div><div><span class="val" id="kCoolE">—</span> <span class="unit">MJ</span></div></div><div class="kpi"><div class="lab" data-ar="زمن تبريد ابتدائي تقديري" data-en="Estimated cooldown time">زمن تبريد ابتدائي تقديري</div><div><span class="val" id="kCoolT">—</span> <span class="unit">h</span></div></div></div><p class="chart-sum" id="dashSummary" aria-live="polite"></p><canvas class="chart" id="dashChart" role="img" data-ar-aria="رسم COP مقابل حرارة الخزان البارد بمحاور موسومة" data-en-aria="Chart of COP versus cold-reservoir temperature with labelled axes" aria-label="رسم COP مقابل حرارة الخزان البارد بمحاور موسومة"></canvas><div class="log"><h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3><ul id="eventLog"></ul></div></section>
+<section class="card" id="carnot"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg><span data-ar="١) ثلاجة كارنو والمراحل" data-en="1) Carnot refrigerator &amp; staging">١) ثلاجة كارنو والمراحل</span></h2><p class="desc" data-ar="حد كارنو الأعلى لأي ثلاجة بين خزانين، وقدرة إدخال حقيقية بكفاءة نسبية ηrel يختارها المستخدم. النموذج المرحلي: مرحلة أولى من Tc إلى Tm ثم ثانية من Tm إلى Th، وحرارة المرحلة الأولى المرفوضة تصبح حمل الثانية. تُطبَّق ηrel نفسها على كل مرحلة على حدة صراحةً (COP كل مرحلة = ηrel × COP كارنو لمرحلتها)، لا على الكل دفعة واحدة. إذا خرجت Tm عن (Tc,Th) عُرض وضع المرحلة الواحدة وسُمّي كذلك في اللوحة والتصدير. تعليمي — ليس تصميم مبرد." data-en="The Carnot upper bound for any refrigerator between two reservoirs, plus real input power at a user-chosen relative efficiency ηrel. Staged model: stage 1 from Tc to Tm, stage 2 from Tm to Th, with stage-1 rejected heat becoming the stage-2 load. The same ηrel is applied explicitly to each stage separately (each stage COP = ηrel × that stage Carnot COP), not once overall. If Tm leaves (Tc,Th), single-stage mode is shown and labelled as such in the dashboard and export. Educational — not cryocooler design.">حد كارنو الأعلى لأي ثلاجة بين خزانين، وقدرة إدخال حقيقية بكفاءة نسبية ηrel يختارها المستخدم. النموذج المرحلي: مرحلة أولى من Tc إلى Tm ثم ثانية من Tm إلى Th، وحرارة المرحلة الأولى المرفوضة تصبح حمل الثانية. تُطبَّق ηrel نفسها على كل مرحلة على حدة صراحةً (COP كل مرحلة = ηrel × COP كارنو لمرحلتها)، لا على الكل دفعة واحدة. إذا خرجت Tm عن (Tc,Th) عُرض وضع المرحلة الواحدة وسُمّي كذلك في اللوحة والتصدير. تعليمي — ليس تصميم مبرد.</p><p class="eq" data-ar="COPc = Tc/(Th−Tc) · مرحلة واحدة: COPact = ηrel·COPc. مرحلتان: COP1 = ηrel·Tc/(Tm−Tc)، W1 = Qc/COP1، COP2 = ηrel·Tm/(Th−Tm)، W2 = (Qc+W1)/COP2 — أي ηrel لكل مرحلة. W = Qc/COP · Qrej = Qc+W · FOM = COPact/COPc. درجات الحرارة بالكلفن حصراً." data-en="COPc = Tc/(Th−Tc) · Single stage: COPact = ηrel·COPc. Two stages: COP1 = ηrel·Tc/(Tm−Tc), W1 = Qc/COP1, COP2 = ηrel·Tm/(Th−Tm), W2 = (Qc+W1)/COP2 — i.e. ηrel per stage. W = Qc/COP · Qrej = Qc+W · FOM = COPact/COPc. Temperatures in kelvin only.">COPc = Tc/(Th−Tc) · مرحلة واحدة: COPact = ηrel·COPc. مرحلتان: COP1 = ηrel·Tc/(Tm−Tc)، W1 = Qc/COP1، COP2 = ηrel·Tm/(Th−Tm)، W2 = (Qc+W1)/COP2 — أي ηrel لكل مرحلة. W = Qc/COP · Qrej = Qc+W · FOM = COPact/COPc. درجات الحرارة بالكلفن حصراً.</p><div class="grid"><div class="field"><label for="carTh"><span data-ar="حرارة الخزان الساخن Th" data-en="Hot reservoir Th">حرارة الخزان الساخن Th</span> <span class="unit">(K)</span></label><input type="number" id="carTh" min="50" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="carTc"><span data-ar="حرارة الخزان البارد Tc" data-en="Cold reservoir Tc">حرارة الخزان البارد Tc</span> <span class="unit">(K)</span></label><input type="number" id="carTc" min="1" max="399" step="0.5" value="77" inputmode="decimal"></div><div class="field"><label for="carTm"><span data-ar="حرارة المرحلة الوسطى Tm" data-en="Intermediate stage Tm">حرارة المرحلة الوسطى Tm</span> <span class="unit">(K)</span></label><input type="number" id="carTm" min="2" max="399" step="1" value="150" inputmode="decimal"></div><div class="field"><label for="carQc"><span data-ar="حمل التبريد Qc" data-en="Cooling load Qc">حمل التبريد Qc</span> <span class="unit">(W)</span></label><input type="number" id="carQc" min="0.001" max="100000" step="0.5" value="10" inputmode="decimal"></div><div class="field"><label for="carEta"><span data-ar="الكفاءة النسبية ηrel (لكل مرحلة)" data-en="Relative efficiency ηrel (per stage)">الكفاءة النسبية ηrel (لكل مرحلة)</span> <span class="unit">(—)</span></label><input type="number" id="carEta" min="0.01" max="1" step="0.01" value="0.25" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="COP كارنو" data-en="Carnot COP">COP كارنو</div><div><span class="val" id="oCarCopC" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="COP الفعلي الكلي" data-en="Overall actual COP">COP الفعلي الكلي</div><div><span class="val" id="oCarCopA" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="قدرة الإدخال الكلية" data-en="Total input power">قدرة الإدخال الكلية</div><div><span class="val" id="oCarW" data-dec="3">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="الحرارة المرفوضة" data-en="Rejected heat">الحرارة المرفوضة</div><div><span class="val" id="oCarQrej" data-dec="3">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="معامل الجدارة FOM" data-en="Figure of merit FOM">معامل الجدارة FOM</div><div><span class="val" id="oCarFom" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="رفع الحرارة Th−Tc" data-en="Temperature lift Th−Tc">رفع الحرارة Th−Tc</div><div><span class="val" id="oCarLift" data-dec="2">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="قدرة المرحلة ١" data-en="Stage-1 power">قدرة المرحلة ١</div><div><span class="val" id="oCarW1" data-dec="3">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="قدرة المرحلة ٢" data-en="Stage-2 power">قدرة المرحلة ٢</div><div><span class="val" id="oCarW2" data-dec="3">—</span> <span class="unit">W</span></div></div></div><div class="warn" role="status" aria-live="polite" id="carnotWarn"></div></section>
+<section class="card" id="dewar"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M8 3v6a4 4 0 0 0-2 3.5V19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6.5A4 4 0 0 0 16 9V3"/></svg><span data-ar="٢) تسرب حرارة الديوار والتبخر" data-en="2) Dewar heat leak &amp; boil-off">٢) تسرب حرارة الديوار والتبخر</span></h2><p class="desc" data-ar="ثلاثة مسارات موسومة: توصيل دعامات بموصلية k ثابتة (لا تكامل k(T) على الحرارة)، إشعاع بصيغة السطوح/الدروع متساوية الانبعاثية القياسية Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] حيث ε انبعاثية كل سطح/درع (N عدد صحيح)، وغاز متبقٍّ مبسّط بمعامل مستخدم ومساحة غاز = مساحة الإشعاع Arad نفسها. تبديل السائل يزامن Tc لنقطة غليانه التقريبية؛ أي انحراف يدوي أكبر من 2K يُحذَّر منه. زمن النفاد خطي بلا بقية قاع (heel) ولا فراغ علوي (ullage). خصائص السوائل تقريبية موسومة عند تنفيس قرب الضغط الجوي — ليس وعاءً مغلقاً ولا تصميم ضغط/سلامة: H2 قابل للاشتعال، O2 يُغني الأكسجين، وكلها خطر اختناق بإزاحة الهواء." data-en="Three labelled paths: support conduction at constant k (no k(T) integral over temperature), radiation by the standard equal-emissivity surfaces/shields formula Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] where ε is the emissivity of each surface/shield (N a whole number), and simplified residual gas with a user coefficient and gas area = the same radiating area Arad. Switching fluid syncs Tc to its approximate boiling point; any manual deviation over 2 K is warned about. Depletion time is linear with no heel and no ullage. Fluid properties are labelled approximations for venting near atmospheric pressure — not a sealed vessel and not pressure/safety design: H2 is flammable, O2 enriches oxygen, and all displace air (asphyxiation risk).">ثلاثة مسارات موسومة: توصيل دعامات بموصلية k ثابتة (لا تكامل k(T) على الحرارة)، إشعاع بصيغة السطوح/الدروع متساوية الانبعاثية القياسية Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] حيث ε انبعاثية كل سطح/درع (N عدد صحيح)، وغاز متبقٍّ مبسّط بمعامل مستخدم ومساحة غاز = مساحة الإشعاع Arad نفسها. تبديل السائل يزامن Tc لنقطة غليانه التقريبية؛ أي انحراف يدوي أكبر من 2K يُحذَّر منه. زمن النفاد خطي بلا بقية قاع (heel) ولا فراغ علوي (ullage). خصائص السوائل تقريبية موسومة عند تنفيس قرب الضغط الجوي — ليس وعاءً مغلقاً ولا تصميم ضغط/سلامة: H2 قابل للاشتعال، O2 يُغني الأكسجين، وكلها خطر اختناق بإزاحة الهواء.</p><p class="eq" data-ar="Qcond = k·A·ΔT/L (k ثابت) · Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] (سطوح/دروع متساوية ε) · Qgas = α·Arad·p·ΔT (مبسّط، مساحة الغاز = Arad) · boil-off = Q·86400/hfg · النفاد خطي بلا heel/ullage." data-en="Qcond = k·A·ΔT/L (constant k) · Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] (equal-ε surfaces/shields) · Qgas = α·Arad·p·ΔT (simplified, gas area = Arad) · boil-off = Q·86400/hfg · depletion linear, no heel/ullage.">Qcond = k·A·ΔT/L (k ثابت) · Qrad = σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)] (سطوح/دروع متساوية ε) · Qgas = α·Arad·p·ΔT (مبسّط، مساحة الغاز = Arad) · boil-off = Q·86400/hfg · النفاد خطي بلا heel/ullage.</p><div class="grid"><div class="field"><label for="dewFluid"><span data-ar="السائل المبرّد (خصائص تقريبية موسومة)" data-en="Cryogen (labelled approximate properties)">السائل المبرّد (خصائص تقريبية موسومة)</span></label><select id="dewFluid"><option value="N2" data-ar="نيتروجين سائل N2" data-en="Liquid nitrogen N2">نيتروجين سائل N2</option><option value="He" data-ar="هيليوم سائل He" data-en="Liquid helium He">هيليوم سائل He</option><option value="H2" data-ar="هيدروجين سائل H2" data-en="Liquid hydrogen H2">هيدروجين سائل H2</option><option value="O2" data-ar="أكسجين سائل O2" data-en="Liquid oxygen O2">أكسجين سائل O2</option></select></div><p class="desc" id="dewFluidNote"></p></div><div class="grid"><div class="field"><label for="dewTh"><span data-ar="حرارة الجدار الساخن Th" data-en="Warm wall Th">حرارة الجدار الساخن Th</span> <span class="unit">(K)</span></label><input type="number" id="dewTh" min="50" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="dewTc"><span data-ar="حرارة الحمام Tc" data-en="Bath temperature Tc">حرارة الحمام Tc</span> <span class="unit">(K)</span></label><input type="number" id="dewTc" min="1" max="399" step="0.5" value="77" inputmode="decimal"></div><div class="field"><label for="dewK"><span data-ar="موصلية الدعامة k (ثابتة، لا k(T))" data-en="Support conductivity k (constant, no k(T))">موصلية الدعامة k (ثابتة، لا k(T))</span> <span class="unit">(W/(m·K))</span></label><input type="number" id="dewK" min="0.001" max="500" step="0.01" value="0.2" inputmode="decimal"></div><div class="field"><label for="dewAcs"><span data-ar="مقطع الدعامات الكلي A" data-en="Total support cross-section A">مقطع الدعامات الكلي A</span> <span class="unit">(m²)</span></label><input type="number" id="dewAcs" min="1e-06" max="1" step="0.0001" value="0.0002" inputmode="decimal"></div><div class="field"><label for="dewL"><span data-ar="طول الدعامة L" data-en="Support length L">طول الدعامة L</span> <span class="unit">(m)</span></label><input type="number" id="dewL" min="0.01" max="5" step="0.01" value="0.2" inputmode="decimal"></div><div class="field"><label for="dewArad"><span data-ar="مساحة الإشعاع A" data-en="Radiating area A">مساحة الإشعاع A</span> <span class="unit">(m²)</span></label><input type="number" id="dewArad" min="0.001" max="100" step="0.05" value="0.5" inputmode="decimal"></div><div class="field"><label for="dewEps"><span data-ar="انبعاثية كل سطح/درع ε" data-en="Emissivity of each surface/shield ε">انبعاثية كل سطح/درع ε</span> <span class="unit">(—)</span></label><input type="number" id="dewEps" min="0.001" max="1" step="0.005" value="0.05" inputmode="decimal"></div><div class="field"><label for="dewN"><span data-ar="عدد الدروع N (عدد صحيح)" data-en="Number of shields N (whole number)">عدد الدروع N (عدد صحيح)</span> <span class="unit">(—)</span></label><input type="number" id="dewN" min="0" max="200" step="1" value="10" inputmode="decimal"></div><div class="field"><label for="dewP"><span data-ar="ضغط الغاز المتبقي p" data-en="Residual gas pressure p">ضغط الغاز المتبقي p</span> <span class="unit">(Pa)</span></label><input type="number" id="dewP" min="0" max="1000" step="0.001" value="0.01" inputmode="decimal"></div><div class="field"><label for="dewAlpha"><span data-ar="معامل الغاز α (مبسّط)" data-en="Gas coefficient α (simplified)">معامل الغاز α (مبسّط)</span> <span class="unit">(W/(m²·Pa·K))</span></label><input type="number" id="dewAlpha" min="0" max="1" step="0.0005" value="0.001" inputmode="decimal"></div><div class="field"><label for="dewInv"><span data-ar="مخزون السائل" data-en="Liquid inventory">مخزون السائل</span> <span class="unit">(L)</span></label><input type="number" id="dewInv" min="0.1" max="100000" step="1" value="50" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="توصيل الدعامات" data-en="Support conduction">توصيل الدعامات</div><div><span class="val" id="oDewCond" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="الإشعاع بعد الدروع" data-en="Radiation after shields">الإشعاع بعد الدروع</div><div><span class="val" id="oDewRad" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="الغاز المتبقي (مبسّط)" data-en="Residual gas (simplified)">الغاز المتبقي (مبسّط)</div><div><span class="val" id="oDewGas" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="التسرب الكلي" data-en="Total heat leak">التسرب الكلي</div><div><span class="val" id="oDewTot" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="تبخر كتلي" data-en="Mass boil-off">تبخر كتلي</div><div><span class="val" id="oDewKg" data-dec="4">—</span> <span class="unit" data-ar="كغ/يوم" data-en="kg/day">كغ/يوم</span></div></div><div class="out"><div class="lab" data-ar="تبخر حجمي" data-en="Volume boil-off">تبخر حجمي</div><div><span class="val" id="oDewLd" data-dec="4">—</span> <span class="unit" data-ar="لتر/يوم" data-en="L/day">لتر/يوم</span></div></div><div class="out"><div class="lab" data-ar="زمن النفاد" data-en="Depletion time">زمن النفاد</div><div><span class="val" id="oDewDays" data-dec="2">—</span> <span class="unit" data-ar="يوم" data-en="day">يوم</span></div></div><div class="out"><div class="lab" data-ar="حصة الإشعاع من الكلي" data-en="Radiation share of total">حصة الإشعاع من الكلي</div><div><span class="val" id="oDewShare" data-dec="2">—</span> <span class="unit">%</span></div></div></div><div class="warn" role="status" aria-live="polite" id="dewarWarn"></div></section>
+<section class="card" id="mli"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg><span data-ar="٣) عزل الفراغ متعدد الطبقات MLI" data-en="3) Vacuum / multilayer insulation (MLI)">٣) عزل الفراغ متعدد الطبقات MLI</span></h2><p class="desc" data-ar="حرارة عبر بطانية MLI بموصلية فعالة keff يختارها المستخدم، مع مقارنة سماكتين بkeff نفسها صراحةً للمقارنة (واقعياً قد تتغير keff مع السماكة). هذه الوحدة مستقلة: لا تُجمع حرارتها مع تسرب الديوار ولا تعتمد على فراغ الديوار/ضغطه المتبقي. تحذير: keff ليست ثابت مادة — تتغير بقوة مع ضغط الفراغ وكثافة الطبقات والحرارة والضغط الميكانيكي، فلا تمثل كل الظروف." data-en="Heat through an MLI blanket at a user-chosen effective conductivity keff, comparing two thicknesses at explicitly the same keff for the comparison (in reality keff may change with thickness). This module is independent: its heat is not added to the dewar leak and does not depend on the dewar vacuum/residual pressure. Warning: keff is not a material constant — it varies strongly with vacuum pressure, layer density, temperature and mechanical compression, so it does not represent all conditions.">حرارة عبر بطانية MLI بموصلية فعالة keff يختارها المستخدم، مع مقارنة سماكتين بkeff نفسها صراحةً للمقارنة (واقعياً قد تتغير keff مع السماكة). هذه الوحدة مستقلة: لا تُجمع حرارتها مع تسرب الديوار ولا تعتمد على فراغ الديوار/ضغطه المتبقي. تحذير: keff ليست ثابت مادة — تتغير بقوة مع ضغط الفراغ وكثافة الطبقات والحرارة والضغط الميكانيكي، فلا تمثل كل الظروف.</p><p class="eq" data-ar="Q1 = keff·A·ΔT/t1 · Q2 = keff·A·ΔT/t2 (keff نفسها) · flux_t1 = Q1/A · R_t1 = t1/(keff·A) · التغير = (Q1−Q2)/Q1 (سالب يعني زيادة)." data-en="Q1 = keff·A·ΔT/t1 · Q2 = keff·A·ΔT/t2 (same keff) · flux_t1 = Q1/A · R_t1 = t1/(keff·A) · change = (Q1−Q2)/Q1 (negative means an increase).">Q1 = keff·A·ΔT/t1 · Q2 = keff·A·ΔT/t2 (keff نفسها) · flux_t1 = Q1/A · R_t1 = t1/(keff·A) · التغير = (Q1−Q2)/Q1 (سالب يعني زيادة).</p><div class="grid"><div class="field"><label for="mliTh"><span data-ar="الحرارة الساخنة Th" data-en="Warm side Th">الحرارة الساخنة Th</span> <span class="unit">(K)</span></label><input type="number" id="mliTh" min="2" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="mliTc"><span data-ar="الحرارة الباردة Tc" data-en="Cold side Tc">الحرارة الباردة Tc</span> <span class="unit">(K)</span></label><input type="number" id="mliTc" min="1" max="399" step="0.5" value="77" inputmode="decimal"></div><div class="field"><label for="mliKeff"><span data-ar="الموصلية الفعالة keff" data-en="Effective conductivity keff">الموصلية الفعالة keff</span> <span class="unit">(µW/(m·K))</span></label><input type="number" id="mliKeff" min="0.1" max="100000" step="1" value="30" inputmode="decimal"></div><div class="field"><label for="mliA"><span data-ar="مساحة البطانية A" data-en="Blanket area A">مساحة البطانية A</span> <span class="unit">(m²)</span></label><input type="number" id="mliA" min="0.001" max="1000" step="0.1" value="1" inputmode="decimal"></div><div class="field"><label for="mliT1"><span data-ar="السماكة ١" data-en="Thickness 1">السماكة ١</span> <span class="unit">(mm)</span></label><input type="number" id="mliT1" min="0.5" max="500" step="1" value="20" inputmode="decimal"></div><div class="field"><label for="mliT2"><span data-ar="السماكة ٢ للمقارنة" data-en="Thickness 2 (comparison)">السماكة ٢ للمقارنة</span> <span class="unit">(mm)</span></label><input type="number" id="mliT2" min="0.5" max="500" step="1" value="40" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="الحرارة عند السماكة ١" data-en="Heat at thickness 1">الحرارة عند السماكة ١</div><div><span class="val" id="oMliQ1" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="الحرارة عند السماكة ٢" data-en="Heat at thickness 2">الحرارة عند السماكة ٢</div><div><span class="val" id="oMliQ2" data-dec="5">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="التدفق عند t1 ‏flux_t1" data-en="Flux at t1 (flux_t1)">التدفق عند t1 ‏flux_t1</div><div><span class="val" id="oMliFlux" data-dec="5">—</span> <span class="unit">W/m²</span></div></div><div class="out"><div class="lab" data-ar="المقاومة عند t1 ‏R_t1" data-en="Resistance at t1 (R_t1)">المقاومة عند t1 ‏R_t1</div><div><span class="val" id="oMliR" data-dec="2">—</span> <span class="unit">K/W</span></div></div><div class="out"><div class="lab" data-ar="نسبة Q2/Q1" data-en="Ratio Q2/Q1">نسبة Q2/Q1</div><div><span class="val" id="oMliRatio" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="تغير الحرارة (Q1−Q2)/Q1" data-en="Heat change (Q1−Q2)/Q1">تغير الحرارة (Q1−Q2)/Q1</div><div><span class="val" id="oMliSave" data-dec="2">—</span> <span class="unit">%</span></div></div></div><div class="warn" role="status" aria-live="polite" id="mliWarn"></div></section>
+<section class="card" id="liq"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a6 6 0 1 0 12 0V3M6 3h12M9 21h6"/></svg><span data-ar="٤) الإسالة وصمام جول–طومسون (Linde مبسّط)" data-en="4) Liquefaction &amp; Joule–Thomson (simplified Linde)">٤) الإسالة وصمام جول–طومسون (Linde مبسّط)</span></h2><p class="desc" data-ar="نموذج مبسّط موسوم بتعريفات دقيقة: h1 إنثالبي التيار عالي الضغط قبل صمام JT مباشرة (بعد المجدد)، h2 إنثالبي بخار الرجوع منخفض الضغط الخارج من المجدد من طرفه الساخن، hf/hg إنثالبيا السائل/البخار المشبعين عند ضغط الفاصل، وكلها بمرجع إنثالبي واحد ويدخلها المستخدم — لا ادعاء قيم سائل حقيقي. الخنق ثابت الإنثالبي؛ يُهمل التسرب الحراري وفقد الضغط وكفاءة المجدد، ولا فحص لانقلاب جول–طومسون. اتساق الدورة يتطلب h2 ≥ hg وqcold = h2−h1 > 0؛ غير ذلك دورة غير متسقة وتُبطل مخرجاتها. عمل الضغط متساوي حرارة مثالي بكفاءة متساوية حرارة η، وw/y يضغط كل التغذية بلا مساعدات/موسّعات. تنبيه ضغط عالٍ ليس تقييم سلامة. ليس تصميم مسيّل." data-en="Labelled simplified model with precise definitions: h1 is the high-pressure stream enthalpy just before the JT valve (after the recuperator), h2 is the low-pressure return-vapour enthalpy leaving the recuperator at its warm end, hf/hg are saturated liquid/vapour enthalpies at separator pressure, all on one enthalpy reference and user-entered — no real-fluid values claimed. Throttling is isenthalpic; heat leak, pressure drops and recuperator ineffectiveness are neglected, with no Joule–Thomson inversion check. A consistent cycle requires h2 ≥ hg and qcold = h2−h1 > 0; otherwise the cycle is inconsistent and its outputs are invalidated. Compression work is ideal isothermal with isothermal efficiency η, and w/y compresses all feed with no auxiliaries/expanders. A high-pressure warning is not a safety assessment. Not liquefier design.">نموذج مبسّط موسوم بتعريفات دقيقة: h1 إنثالبي التيار عالي الضغط قبل صمام JT مباشرة (بعد المجدد)، h2 إنثالبي بخار الرجوع منخفض الضغط الخارج من المجدد من طرفه الساخن، hf/hg إنثالبيا السائل/البخار المشبعين عند ضغط الفاصل، وكلها بمرجع إنثالبي واحد ويدخلها المستخدم — لا ادعاء قيم سائل حقيقي. الخنق ثابت الإنثالبي؛ يُهمل التسرب الحراري وفقد الضغط وكفاءة المجدد، ولا فحص لانقلاب جول–طومسون. اتساق الدورة يتطلب h2 ≥ hg وqcold = h2−h1 > 0؛ غير ذلك دورة غير متسقة وتُبطل مخرجاتها. عمل الضغط متساوي حرارة مثالي بكفاءة متساوية حرارة η، وw/y يضغط كل التغذية بلا مساعدات/موسّعات. تنبيه ضغط عالٍ ليس تقييم سلامة. ليس تصميم مسيّل.</p><p class="eq" data-ar="y = (hg−h1)/(hg−hf) بشرط hf ≤ h1 ≤ hg · qcold = h2−h1 (اتساق: h2 ≥ hg وqcold>0) · w = R·T·ln(p2/p1)/ηiso (متساوي حرارة) · طاقة/كغ سائل = w/y (ضغط كل التغذية)." data-en="y = (hg−h1)/(hg−hf) requiring hf ≤ h1 ≤ hg · qcold = h2−h1 (consistency: h2 ≥ hg and qcold>0) · w = R·T·ln(p2/p1)/ηiso (isothermal) · energy/kg liquid = w/y (all feed compressed).">y = (hg−h1)/(hg−hf) بشرط hf ≤ h1 ≤ hg · qcold = h2−h1 (اتساق: h2 ≥ hg وqcold>0) · w = R·T·ln(p2/p1)/ηiso (متساوي حرارة) · طاقة/كغ سائل = w/y (ضغط كل التغذية).</p><div class="grid"><div class="field"><label for="liqH1"><span data-ar="إنثالبي قبل صمام JT ‏h1" data-en="Enthalpy before JT valve h1">إنثالبي قبل صمام JT ‏h1</span> <span class="unit">(kJ/kg)</span></label><input type="number" id="liqH1" min="-2000" max="2000" step="1" value="170" inputmode="decimal"></div><div class="field"><label for="liqH2"><span data-ar="إنثالبي بخار الرجوع خارج المجدد h2" data-en="Return vapour leaving recuperator h2">إنثالبي بخار الرجوع خارج المجدد h2</span> <span class="unit">(kJ/kg)</span></label><input type="number" id="liqH2" min="-2000" max="2000" step="1" value="210" inputmode="decimal"></div><div class="field"><label for="liqHf"><span data-ar="إنثالبي السائل المشبع hf" data-en="Saturated-liquid enthalpy hf">إنثالبي السائل المشبع hf</span> <span class="unit">(kJ/kg)</span></label><input type="number" id="liqHf" min="-2000" max="2000" step="1" value="0" inputmode="decimal"></div><div class="field"><label for="liqHg"><span data-ar="إنثالبي البخار المشبع hg" data-en="Saturated-vapour enthalpy hg">إنثالبي البخار المشبع hg</span> <span class="unit">(kJ/kg)</span></label><input type="number" id="liqHg" min="-2000" max="2000" step="1" value="200" inputmode="decimal"></div><div class="field"><label for="liqR"><span data-ar="ثابت الغاز النوعي R" data-en="Specific gas constant R">ثابت الغاز النوعي R</span> <span class="unit">(J/(kg·K))</span></label><input type="number" id="liqR" min="10" max="5000" step="1" value="297" inputmode="decimal"></div><div class="field"><label for="liqT"><span data-ar="حرارة الضغط T" data-en="Compression temperature T">حرارة الضغط T</span> <span class="unit">(K)</span></label><input type="number" id="liqT" min="50" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="liqP1"><span data-ar="ضغط الشفط p1" data-en="Suction pressure p1">ضغط الشفط p1</span> <span class="unit">(bar)</span></label><input type="number" id="liqP1" min="0.01" max="100" step="0.5" value="1" inputmode="decimal"></div><div class="field"><label for="liqP2"><span data-ar="ضغط الطرد p2" data-en="Discharge pressure p2">ضغط الطرد p2</span> <span class="unit">(bar)</span></label><input type="number" id="liqP2" min="0.02" max="1000" step="1" value="50" inputmode="decimal"></div><div class="field"><label for="liqEta"><span data-ar="كفاءة متساوية الحرارة ηiso" data-en="Isothermal efficiency ηiso">كفاءة متساوية الحرارة ηiso</span> <span class="unit">(—)</span></label><input type="number" id="liqEta" min="0.01" max="1" step="0.01" value="0.6" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="كسر السائل y" data-en="Liquid fraction y">كسر السائل y</div><div><span class="val" id="oLiqY" data-dec="3">—</span> <span class="unit">%</span></div></div><div class="out"><div class="lab" data-ar="أثر التبريد h2−h1" data-en="Refrigeration effect h2−h1">أثر التبريد h2−h1</div><div><span class="val" id="oLiqQcold" data-dec="3">—</span> <span class="unit">kJ/kg</span></div></div><div class="out"><div class="lab" data-ar="عمل الضغط النوعي w" data-en="Specific compression work w">عمل الضغط النوعي w</div><div><span class="val" id="oLiqW" data-dec="3">—</span> <span class="unit" data-ar="kJ/kg تغذية" data-en="kJ/kg feed">kJ/kg تغذية</span></div></div><div class="out"><div class="lab" data-ar="الطاقة لكل كغ سائل" data-en="Energy per kg liquid">الطاقة لكل كغ سائل</div><div><span class="val" id="oLiqWliq" data-dec="1">—</span> <span class="unit" data-ar="kJ/kg سائل" data-en="kJ/kg liquid">kJ/kg سائل</span></div></div><div class="out"><div class="lab" data-ar="سائل لكل كيلوواط·ساعة" data-en="Liquid per kWh">سائل لكل كيلوواط·ساعة</div><div><span class="val" id="oLiqKgKwh" data-dec="4">—</span> <span class="unit">kg/kWh</span></div></div><div class="out"><div class="lab" data-ar="نسبة qcold/w (ليست COP)" data-en="Ratio qcold/w (not a COP)">نسبة qcold/w (ليست COP)</div><div><span class="val" id="oLiqRatio" data-dec="4">—</span> <span class="unit">—</span></div></div></div><div class="warn" role="status" aria-live="polite" id="liqWarn"></div></section>
+<section class="card" id="hx"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span data-ar="٥) المبادل / المجدد الحراري ε-NTU" data-en="5) Heat exchanger / recuperator ε-NTU">٥) المبادل / المجدد الحراري ε-NTU</span></h2><p class="desc" data-ar="طريقة الفعالية–NTU بصيغ صحيحة للجريان المتعاكس والمتوازي، بما فيها الحالة المتوازنة Cr=1. سعات حرارية ثابتة وبلا فقد للخارج — افتراض موسوم." data-en="Effectiveness–NTU method with correct counterflow and parallel-flow relations, including the balanced Cr=1 case. Constant heat-capacity rates and no external loss — a labelled assumption.">طريقة الفعالية–NTU بصيغ صحيحة للجريان المتعاكس والمتوازي، بما فيها الحالة المتوازنة Cr=1. سعات حرارية ثابتة وبلا فقد للخارج — افتراض موسوم.</p><p class="eq" data-ar="NTU = UA/Cmin · Cr = Cmin/Cmax · Q = ε·Cmin·(Th,in−Tc,in). متعاكس: ε=[1−exp(−NTU(1−Cr))]/[1−Cr·exp(−NTU(1−Cr))]، ومتوازن Cr=1: ε=NTU/(1+NTU). متوازٍ: ε=[1−exp(−NTU(1+Cr))]/(1+Cr). LMTD=(ΔT1−ΔT2)/ln(ΔT1/ΔT2) من فرقي الطرفين حسب الاتجاه." data-en="NTU = UA/Cmin · Cr = Cmin/Cmax · Q = ε·Cmin·(Th,in−Tc,in). Counterflow: ε=[1−exp(−NTU(1−Cr))]/[1−Cr·exp(−NTU(1−Cr))], balanced Cr=1: ε=NTU/(1+NTU). Parallel: ε=[1−exp(−NTU(1+Cr))]/(1+Cr). LMTD=(ΔT1−ΔT2)/ln(ΔT1/ΔT2) from the terminal differences for the arrangement.">NTU = UA/Cmin · Cr = Cmin/Cmax · Q = ε·Cmin·(Th,in−Tc,in). متعاكس: ε=[1−exp(−NTU(1−Cr))]/[1−Cr·exp(−NTU(1−Cr))]، ومتوازن Cr=1: ε=NTU/(1+NTU). متوازٍ: ε=[1−exp(−NTU(1+Cr))]/(1+Cr). LMTD=(ΔT1−ΔT2)/ln(ΔT1/ΔT2) من فرقي الطرفين حسب الاتجاه.</p><div class="grid"><div class="field"><label for="hxType"><span data-ar="نوع الجريان" data-en="Flow arrangement">نوع الجريان</span></label><select id="hxType"><option value="counter" data-ar="متعاكس الاتجاه" data-en="Counterflow">متعاكس الاتجاه</option><option value="parallel" data-ar="متوازي الاتجاه" data-en="Parallel flow">متوازي الاتجاه</option></select></div></div><div class="grid"><div class="field"><label for="hxTh"><span data-ar="دخول الساخن Th,in" data-en="Hot inlet Th,in">دخول الساخن Th,in</span> <span class="unit">(K)</span></label><input type="number" id="hxTh" min="2" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="hxTc"><span data-ar="دخول البارد Tc,in" data-en="Cold inlet Tc,in">دخول البارد Tc,in</span> <span class="unit">(K)</span></label><input type="number" id="hxTc" min="1" max="399" step="1" value="77" inputmode="decimal"></div><div class="field"><label for="hxCh"><span data-ar="السعة الحرارية Ch" data-en="Heat-capacity rate Ch">السعة الحرارية Ch</span> <span class="unit">(W/K)</span></label><input type="number" id="hxCh" min="0.001" max="100000" step="0.5" value="10" inputmode="decimal"></div><div class="field"><label for="hxCc"><span data-ar="السعة الحرارية Cc" data-en="Heat-capacity rate Cc">السعة الحرارية Cc</span> <span class="unit">(W/K)</span></label><input type="number" id="hxCc" min="0.001" max="100000" step="0.5" value="8" inputmode="decimal"></div><div class="field"><label for="hxUA"><span data-ar="معامل UA الكلي" data-en="Overall UA">معامل UA الكلي</span> <span class="unit">(W/K)</span></label><input type="number" id="hxUA" min="0.001" max="1000000" step="1" value="20" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="NTU" data-en="NTU">NTU</div><div><span class="val" id="oHxNtu" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="نسبة السعات Cr" data-en="Capacity ratio Cr">نسبة السعات Cr</div><div><span class="val" id="oHxCr" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="الفعالية ε" data-en="Effectiveness ε">الفعالية ε</div><div><span class="val" id="oHxEps" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="الحرارة المنقولة Q" data-en="Heat transferred Q">الحرارة المنقولة Q</div><div><span class="val" id="oHxQ" data-dec="2">—</span> <span class="unit">W</span></div></div><div class="out"><div class="lab" data-ar="خروج الساخن Th,out" data-en="Hot outlet Th,out">خروج الساخن Th,out</div><div><span class="val" id="oHxThout" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="خروج البارد Tc,out" data-en="Cold outlet Tc,out">خروج البارد Tc,out</div><div><span class="val" id="oHxTcout" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="فرق الحرارة اللوغاريتمي LMTD" data-en="Log-mean ΔT (LMTD)">فرق الحرارة اللوغاريتمي LMTD</div><div><span class="val" id="oHxLmtd" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="الحرارة القصوى Qmax" data-en="Maximum heat Qmax">الحرارة القصوى Qmax</div><div><span class="val" id="oHxQmax" data-dec="2">—</span> <span class="unit">W</span></div></div></div><div class="warn" role="status" aria-live="polite" id="hxWarn"></div></section>
+<section class="card" id="sc"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v10a6 6 0 0 0 12 0V3M6 3h4M14 3h4M6 8h4M14 8h4"/></svg><span data-ar="٦) الموصل الفائق والمغناطيس" data-en="6) Superconductor &amp; magnet">٦) الموصل الفائق والمغناطيس</span></h2><p class="desc" data-ar="خصائص مواد تقريبية موسومة (NbTi ‏Tc≈9.2K، Nb3Sn ‏Tc≈18K، YBCO ‏Tc≈92K) أو مخصصة. Bc2(T) وJc تقريبات تعليمية موسومة — Jc الحقيقي يعتمد على البنية والاتجاه والإجهاد. Jc0 مقياس مستقرأ عند T=0 وB=0 لا قيمة تشغيل، وA مقطع الموصل الفائق وحده بلا نحاس/مصفوفة، والهامش إلى Tc لا إلى حرارة مشاركة التيار Tcs. B وL وI مدخلات مستقلة بلا ربط خط حمل. YBCO شديد التباين الاتجاهي (anisotropy) فBc2 يعتمد على اتجاه المجال. تحذير الانهيار (quench) مؤشر خطر فقط، ليس تنبؤاً ولا تصميم حماية مغناطيس؛ الطاقة المخزنة الكبيرة والقوى الكهرومغناطيسية خطر حقيقي خارج هذا النموذج." data-en="Labelled approximate material properties (NbTi Tc≈9.2 K, Nb3Sn Tc≈18 K, YBCO Tc≈92 K) or custom. Bc2(T) and Jc are labelled educational approximations — real Jc depends on microstructure, orientation and strain. Jc0 is an extrapolated scale at T=0 and B=0, not an operating value; A is the superconductor cross-section alone with no copper/matrix; the margin is to Tc, not to the current-sharing temperature Tcs. B, L and I are independent inputs with no load-line coupling. YBCO is strongly anisotropic, so Bc2 depends on field orientation. The quench warning is a risk indicator only, not a prediction or magnet-protection design; large stored energy and electromagnetic forces are real hazards outside this model.">خصائص مواد تقريبية موسومة (NbTi ‏Tc≈9.2K، Nb3Sn ‏Tc≈18K، YBCO ‏Tc≈92K) أو مخصصة. Bc2(T) وJc تقريبات تعليمية موسومة — Jc الحقيقي يعتمد على البنية والاتجاه والإجهاد. Jc0 مقياس مستقرأ عند T=0 وB=0 لا قيمة تشغيل، وA مقطع الموصل الفائق وحده بلا نحاس/مصفوفة، والهامش إلى Tc لا إلى حرارة مشاركة التيار Tcs. B وL وI مدخلات مستقلة بلا ربط خط حمل. YBCO شديد التباين الاتجاهي (anisotropy) فBc2 يعتمد على اتجاه المجال. تحذير الانهيار (quench) مؤشر خطر فقط، ليس تنبؤاً ولا تصميم حماية مغناطيس؛ الطاقة المخزنة الكبيرة والقوى الكهرومغناطيسية خطر حقيقي خارج هذا النموذج.</p><p class="eq" data-ar="Bc2(T) = Bc2(0)·[1−(T/Tc)²] (تقريب) · Jc ≈ Jc0·(1−T/Tc)·(1−B/Bc2) (خطي موسوم) · Ic = Jc·A · E = ½LI² · u = B²/(2μ0)." data-en="Bc2(T) = Bc2(0)·[1−(T/Tc)²] (approximation) · Jc ≈ Jc0·(1−T/Tc)·(1−B/Bc2) (labelled linear) · Ic = Jc·A · E = ½LI² · u = B²/(2μ0).">Bc2(T) = Bc2(0)·[1−(T/Tc)²] (تقريب) · Jc ≈ Jc0·(1−T/Tc)·(1−B/Bc2) (خطي موسوم) · Ic = Jc·A · E = ½LI² · u = B²/(2μ0).</p><div class="grid"><div class="field"><label for="scMat"><span data-ar="المادة (قيم تقريبية موسومة، قابلة للتعديل)" data-en="Material (labelled approximate values, editable)">المادة (قيم تقريبية موسومة، قابلة للتعديل)</span></label><select id="scMat"><option value="NbTi" data-ar="NbTi — Tc≈9.2K" data-en="NbTi — Tc≈9.2 K">NbTi — Tc≈9.2K</option><option value="Nb3Sn" data-ar="Nb3Sn — Tc≈18K" data-en="Nb3Sn — Tc≈18 K">Nb3Sn — Tc≈18K</option><option value="YBCO" data-ar="YBCO — Tc≈92K" data-en="YBCO — Tc≈92 K">YBCO — Tc≈92K</option><option value="custom" data-ar="مخصص" data-en="Custom">مخصص</option></select></div></div><div class="grid"><div class="field"><label for="scTc"><span data-ar="الحرارة الحرجة Tc" data-en="Critical temperature Tc">الحرارة الحرجة Tc</span> <span class="unit">(K)</span></label><input type="number" id="scTc" min="0.1" max="300" step="0.1" value="9.2" inputmode="decimal"></div><div class="field"><label for="scB20"><span data-ar="المجال الحرج Bc2(0)" data-en="Critical field Bc2(0)">المجال الحرج Bc2(0)</span> <span class="unit">(T)</span></label><input type="number" id="scB20" min="0.1" max="500" step="0.5" value="14.5" inputmode="decimal"></div><div class="field"><label for="scJc0"><span data-ar="مقياس Jc0 عند T=0,B=0 (لا تشغيل)" data-en="Jc0 scale at T=0,B=0 (not operating)">مقياس Jc0 عند T=0,B=0 (لا تشغيل)</span> <span class="unit">(A/mm²)</span></label><input type="number" id="scJc0" min="1" max="1000000" step="50" value="3000" inputmode="decimal"></div><div class="field"><label for="scTop"><span data-ar="حرارة التشغيل T" data-en="Operating temperature T">حرارة التشغيل T</span> <span class="unit">(K)</span></label><input type="number" id="scTop" min="0.1" max="400" step="0.1" value="4.2" inputmode="decimal"></div><div class="field"><label for="scBop"><span data-ar="مجال التشغيل B" data-en="Operating field B">مجال التشغيل B</span> <span class="unit">(T)</span></label><input type="number" id="scBop" min="0" max="200" step="0.1" value="5" inputmode="decimal"></div><div class="field"><label for="scArea"><span data-ar="مقطع الموصل الفائق وحده A (بلا نحاس)" data-en="Superconductor-only area A (no copper)">مقطع الموصل الفائق وحده A (بلا نحاس)</span> <span class="unit">(mm²)</span></label><input type="number" id="scArea" min="0.001" max="10000" step="0.1" value="1" inputmode="decimal"></div><div class="field"><label for="scL"><span data-ar="محاثة المغناطيس L" data-en="Magnet inductance L">محاثة المغناطيس L</span> <span class="unit">(H)</span></label><input type="number" id="scL" min="1e-06" max="10000" step="0.5" value="10" inputmode="decimal"></div><div class="field"><label for="scIop"><span data-ar="تيار التشغيل I" data-en="Operating current I">تيار التشغيل I</span> <span class="unit">(A)</span></label><input type="number" id="scIop" min="0" max="1000000" step="5" value="100" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="هامش الحرارة Tc−T" data-en="Temperature margin Tc−T">هامش الحرارة Tc−T</div><div><span class="val" id="oScMargin" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="Bc2(T) التقريبي" data-en="Approx. Bc2(T)">Bc2(T) التقريبي</div><div><span class="val" id="oScBc2" data-dec="3">—</span> <span class="unit">T</span></div></div><div class="out"><div class="lab" data-ar="نسبة B/Bc2(T)" data-en="Ratio B/Bc2(T)">نسبة B/Bc2(T)</div><div><span class="val" id="oScBfrac" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="Jc التقريبي الخطي" data-en="Approx. linear Jc">Jc التقريبي الخطي</div><div><span class="val" id="oScJc" data-dec="1">—</span> <span class="unit">A/mm²</span></div></div><div class="out"><div class="lab" data-ar="التيار الحرج Ic" data-en="Critical current Ic">التيار الحرج Ic</div><div><span class="val" id="oScIc" data-dec="2">—</span> <span class="unit">A</span></div></div><div class="out"><div class="lab" data-ar="نسبة الحمل I/Ic" data-en="Load ratio I/Ic">نسبة الحمل I/Ic</div><div><span class="val" id="oScLoad" data-dec="4">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="الطاقة المخزنة ½LI²" data-en="Stored energy ½LI²">الطاقة المخزنة ½LI²</div><div><span class="val" id="oScE" data-dec="3">—</span> <span class="unit">kJ</span></div></div><div class="out"><div class="lab" data-ar="كثافة طاقة المجال B²/2μ0" data-en="Field energy density B²/2μ0">كثافة طاقة المجال B²/2μ0</div><div><span class="val" id="oScU" data-dec="4">—</span> <span class="unit">MJ/m³</span></div></div></div><div class="warn" role="status" aria-live="polite" id="scWarn"></div></section>
+<section class="card" id="cool"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 6l14 12M19 6L5 18M12 3l-2 3M12 3l2 3M12 21l-2-3M12 21l2-3"/></svg><span data-ar="٧) التبريد الابتدائي Cooldown" data-en="7) Cooldown">٧) التبريد الابتدائي Cooldown</span></h2><p class="desc" data-ar="طاقة إزالة بحرارة نوعية متوسطة cp يختارها المستخدم — تحذير: cp الحقيقي يتغير بقوة مع الحرارة ويهبط قرب الصفر المطلق، وتوجد تحولات طورية، فالنتيجة تقدير تعليمي لا جدول تبريد. استهلاك النيتروجين السائل تقريبي (hfg≈199 kJ/kg، ρ≈808 kg/m³) وηuse كسر الحرارة الكامنة النافع فقط — لا إنثالبي غاز ولا فواقد إلا ضمن هذا الكسر. Pnet قدرة صافية متوسطة زمنياً بلا تسرب زمني منفصل، والقدرة الحقيقية تتغير مع الحرارة. هدف دون نقطة غليان LN2 ‏(≈77.36K) لا يبلغه LN2 وحده عند ضغط جوي فتُبطل كمية LN2 وتبقى E/t تقديريتين." data-en="Removal energy at a user-chosen average specific heat cp — warning: real cp varies strongly with temperature, falls toward absolute zero, and phase changes occur, so this is an educational estimate, not a cooldown schedule. Liquid-nitrogen use is approximate (hfg≈199 kJ/kg, ρ≈808 kg/m³) and ηuse is the useful fraction of latent heat only — no gas sensible enthalpy or losses except inside that fraction. Pnet is a time-averaged net power with no separate time-varying leak, and real capacity varies with temperature. A target below the LN2 boiling point (≈77.36 K) cannot be reached by LN2 alone at atmospheric pressure, so the LN2 quantity is invalidated while E/t remain estimates.">طاقة إزالة بحرارة نوعية متوسطة cp يختارها المستخدم — تحذير: cp الحقيقي يتغير بقوة مع الحرارة ويهبط قرب الصفر المطلق، وتوجد تحولات طورية، فالنتيجة تقدير تعليمي لا جدول تبريد. استهلاك النيتروجين السائل تقريبي (hfg≈199 kJ/kg، ρ≈808 kg/m³) وηuse كسر الحرارة الكامنة النافع فقط — لا إنثالبي غاز ولا فواقد إلا ضمن هذا الكسر. Pnet قدرة صافية متوسطة زمنياً بلا تسرب زمني منفصل، والقدرة الحقيقية تتغير مع الحرارة. هدف دون نقطة غليان LN2 ‏(≈77.36K) لا يبلغه LN2 وحده عند ضغط جوي فتُبطل كمية LN2 وتبقى E/t تقديريتين.</p><p class="eq" data-ar="E = m·cp,avg·ΔT · t = E/Pnet,avg · mLN2 = E/(hfg·ηuse) فقط لهدف ≥ 77.36K." data-en="E = m·cp,avg·ΔT · t = E/Pnet,avg · mLN2 = E/(hfg·ηuse) only for a target ≥ 77.36 K.">E = m·cp,avg·ΔT · t = E/Pnet,avg · mLN2 = E/(hfg·ηuse) فقط لهدف ≥ 77.36K.</p><div class="grid"><div class="field"><label for="coolM"><span data-ar="الكتلة m" data-en="Mass m">الكتلة m</span> <span class="unit">(kg)</span></label><input type="number" id="coolM" min="0.001" max="1000000" step="0.5" value="10" inputmode="decimal"></div><div class="field"><label for="coolCp"><span data-ar="الحرارة النوعية المتوسطة cp" data-en="Average specific heat cp">الحرارة النوعية المتوسطة cp</span> <span class="unit">(J/(kg·K))</span></label><input type="number" id="coolCp" min="1" max="10000" step="5" value="200" inputmode="decimal"></div><div class="field"><label for="coolTs"><span data-ar="حرارة البدء" data-en="Start temperature">حرارة البدء</span> <span class="unit">(K)</span></label><input type="number" id="coolTs" min="2" max="400" step="1" value="300" inputmode="decimal"></div><div class="field"><label for="coolTe"><span data-ar="حرارة الهدف" data-en="Target temperature">حرارة الهدف</span> <span class="unit">(K)</span></label><input type="number" id="coolTe" min="1" max="399" step="0.1" value="77.4" inputmode="decimal"></div><div class="field"><label for="coolP"><span data-ar="القدرة الصافية المتوسطة Pnet" data-en="Average net power Pnet">القدرة الصافية المتوسطة Pnet</span> <span class="unit">(W)</span></label><input type="number" id="coolP" min="0.001" max="1000000" step="5" value="50" inputmode="decimal"></div><div class="field"><label for="coolUtil"><span data-ar="ηuse: كسر حرارة كامنة نافع" data-en="ηuse: useful latent-heat fraction">ηuse: كسر حرارة كامنة نافع</span> <span class="unit">(—)</span></label><input type="number" id="coolUtil" min="0.01" max="1" step="0.05" value="0.5" inputmode="decimal"></div></div><div class="outs"><div class="out"><div class="lab" data-ar="طاقة الإزالة E" data-en="Removal energy E">طاقة الإزالة E</div><div><span class="val" id="oCoolE" data-dec="4">—</span> <span class="unit">MJ</span></div></div><div class="out"><div class="lab" data-ar="زمن التبريد t" data-en="Cooldown time t">زمن التبريد t</div><div><span class="val" id="oCoolT" data-dec="3">—</span> <span class="unit">h</span></div></div><div class="out"><div class="lab" data-ar="معدل التبريد المتوسط" data-en="Average cooling rate">معدل التبريد المتوسط</div><div><span class="val" id="oCoolRate" data-dec="3">—</span> <span class="unit">K/h</span></div></div><div class="out"><div class="lab" data-ar="نيتروجين سائل تقريبي" data-en="Approx. liquid nitrogen">نيتروجين سائل تقريبي</div><div><span class="val" id="oCoolKg" data-dec="3">—</span> <span class="unit">kg</span></div></div><div class="out"><div class="lab" data-ar="حجم النيتروجين السائل" data-en="Liquid nitrogen volume">حجم النيتروجين السائل</div><div><span class="val" id="oCoolL" data-dec="3">—</span> <span class="unit">L</span></div></div><div class="out"><div class="lab" data-ar="فرق الحرارة ΔT" data-en="Temperature drop ΔT">فرق الحرارة ΔT</div><div><span class="val" id="oCoolDt" data-dec="2">—</span> <span class="unit">K</span></div></div></div><div class="warn" role="status" aria-live="polite" id="coolWarn"></div></section>
+<section class="card" id="csv"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg><span data-ar="٨) بيانات تبريد CSV صارمة وملاءمة أسية" data-en="8) Strict cooldown CSV &amp; exponential fit">٨) بيانات تبريد CSV صارمة وملاءمة أسية</span></h2><p class="desc" data-ar="الصق بيانات بعمودين فقط time_s,temp_K. التحقق صارم: تُرفض القيم غير العشرية الصريحة (بما فيها hex) أو السالبة أو الأزمنة المكررة/غير المتزايدة أو أقل من ٣ أو أكثر من 5000 نقطة أو حرارة خارج (0, 400] K، وTbath الفارغة مرفوضة. الزمن يُمركز حول أول نقطة t0 فتكون A سعة عند t0. الانحدار مقيّس بمدة البيانات (u=(t−t0)/المدة) لمنع فيض عددي عند أزمنة ضخمة، وأي فيض متبقٍّ في τ/A يُعلن ويُبطل الملاءمة بصدق. الملاءمة: انحدار خطي على ln(T−Tbath) بحمام Tbath يدخله المستخدم — Tbath مفترضة لا مُلاءمة، بصدق. العينة الافتراضية اصطناعية موسومة." data-en="Paste two-column data only: time_s,temp_K. Validation is strict: non-plain-decimal values (including hex), negative values, duplicate/non-increasing times, fewer than 3 or more than 5000 points, or temperatures outside (0, 400] K are rejected, and an empty Tbath is rejected. Time is centred on the first point t0, so A is the amplitude at t0. The regression is scaled by the data duration (u=(t−t0)/duration) to prevent numeric overflow at huge times, and any remaining overflow in τ/A is announced and honestly invalidates the fit. Fit: linear regression on ln(T−Tbath) with a user-entered bath Tbath — Tbath is assumed, not fitted, honestly. The default sample is labelled synthetic.">الصق بيانات بعمودين فقط time_s,temp_K. التحقق صارم: تُرفض القيم غير العشرية الصريحة (بما فيها hex) أو السالبة أو الأزمنة المكررة/غير المتزايدة أو أقل من ٣ أو أكثر من 5000 نقطة أو حرارة خارج (0, 400] K، وTbath الفارغة مرفوضة. الزمن يُمركز حول أول نقطة t0 فتكون A سعة عند t0. الانحدار مقيّس بمدة البيانات (u=(t−t0)/المدة) لمنع فيض عددي عند أزمنة ضخمة، وأي فيض متبقٍّ في τ/A يُعلن ويُبطل الملاءمة بصدق. الملاءمة: انحدار خطي على ln(T−Tbath) بحمام Tbath يدخله المستخدم — Tbath مفترضة لا مُلاءمة، بصدق. العينة الافتراضية اصطناعية موسومة.</p><p class="eq" data-ar="T(t) = Tbath + A·exp(−(t−t0)/τ) · ln(T−Tbath) = ln A − (t−t0)/τ (A عند t0) · RMSE على T" data-en="T(t) = Tbath + A·exp(−(t−t0)/τ) · ln(T−Tbath) = ln A − (t−t0)/τ (A at t0) · RMSE on T">T(t) = Tbath + A·exp(−(t−t0)/τ) · ln(T−Tbath) = ln A − (t−t0)/τ (A عند t0) · RMSE على T</p><div class="grid"><div class="field"><label for="csvTbath"><span data-ar="حرارة الحمام المفترضة Tbath" data-en="Assumed bath temperature Tbath">حرارة الحمام المفترضة Tbath</span> <span class="unit">(K)</span></label><input type="number" id="csvTbath" min="0" max="399" step="0.5" value="77" inputmode="decimal"></div></div><div class="field" style="margin-top:10px"><label for="csvText"><span data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</span> <span class="synth" id="csvSynthTag" data-ar="عينة اصطناعية" data-en="Synthetic sample">عينة اصطناعية</span></label><textarea id="csvText" spellcheck="false" aria-label="CSV"></textarea></div><div class="heroacts"><button class="btn" id="csvSampleBtn" type="button" data-ar="تحميل العينة الاصطناعية الموسومة" data-en="Load labelled synthetic sample">تحميل العينة الاصطناعية الموسومة</button><button class="btn ghost" id="csvClearBtn" type="button" data-ar="مسح البيانات" data-en="Clear data">مسح البيانات</button></div><div class="outs"><div class="out"><div class="lab" data-ar="عدد النقاط" data-en="Points">عدد النقاط</div><div><span class="val" id="oCsvN" data-dec="0">—</span> <span class="unit">—</span></div></div><div class="out"><div class="lab" data-ar="المدة" data-en="Duration">المدة</div><div><span class="val" id="oCsvDur" data-dec="1">—</span> <span class="unit">s</span></div></div><div class="out"><div class="lab" data-ar="الحرارة الأولى" data-en="First temperature">الحرارة الأولى</div><div><span class="val" id="oCsvT0" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="الحرارة الأخيرة" data-en="Last temperature">الحرارة الأخيرة</div><div><span class="val" id="oCsvT1" data-dec="3">—</span> <span class="unit">K</span></div></div><div class="out"><div class="lab" data-ar="معدل التبريد المتوسط" data-en="Average cooling rate">معدل التبريد المتوسط</div><div><span class="val" id="oCsvAvg" data-dec="4">—</span> <span class="unit">K/min</span></div></div><div class="out"><div class="lab" data-ar="معدل آخر فترة" data-en="Last-interval rate">معدل آخر فترة</div><div><span class="val" id="oCsvLast" data-dec="4">—</span> <span class="unit">K/min</span></div></div><div class="out"><div class="lab" data-ar="ثابت الزمن τ (ملاءمة)" data-en="Time constant τ (fit)">ثابت الزمن τ (ملاءمة)</div><div><span class="val" id="oCsvTau" data-dec="2">—</span> <span class="unit">s</span></div></div><div class="out"><div class="lab" data-ar="RMSE الملاءمة" data-en="Fit RMSE">RMSE الملاءمة</div><div><span class="val" id="oCsvRmse" data-dec="4">—</span> <span class="unit">K</span></div></div></div><p class="chart-sum" id="csvSummary" aria-live="polite"></p><canvas class="chart" id="csvChart" role="img" data-ar-aria="رسم حرارة التبريد مقابل الزمن مع منحنى الملاءمة الأسية ومحاور موسومة" data-en-aria="Chart of cooldown temperature versus time with exponential fit curve and labelled axes" aria-label="رسم حرارة التبريد مقابل الزمن مع منحنى الملاءمة الأسية ومحاور موسومة"></canvas><div class="warn" role="status" aria-live="polite" id="csvWarn"></div></section>
+<section class="card" id="limits"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L3 20h18zM12 10v5M12 17.5v.5"/></svg><span data-ar="حدود النموذج والمراجع" data-en="Model limits &amp; references">حدود النموذج والمراجع</span></h2><p class="desc" data-ar="هذا مختبر تعليمي: كل النماذج مبسطة وموسومة. لا يُستخدم لتصميم سلامة أو أوعية ضغط أو أنظمة أكسجين/هيدروجين أو حماية مغناطيس أو تنبؤ انهيار (quench). خصائص السوائل والموصلات الفائقة تقريبية؛ keff للـMLI ومعامل الغاز المتبقي وcp المتوسط قيم يختارها المستخدم وتتغير مع الظروف؛ إنثالبيات الإسالة مدخلات مستخدم لا قيم سائل حقيقي؛ Bc2(T) وJc تقريبات تعليمية. عند العمل الحقيقي راجع معايير وبيانات مصنّع ومهندساً مختصاً." data-en="This is an educational lab: all models are simplified and labelled. Do not use it for safety design, pressure vessels, oxygen/hydrogen systems, magnet protection, or quench prediction. Cryogen and superconductor properties are approximate; MLI keff, the residual-gas coefficient and average cp are user-chosen and condition-dependent; liquefaction enthalpies are user inputs, not real-fluid values; Bc2(T) and Jc are educational approximations. For real work consult standards, manufacturer data and a qualified engineer.">هذا مختبر تعليمي: كل النماذج مبسطة وموسومة. لا يُستخدم لتصميم سلامة أو أوعية ضغط أو أنظمة أكسجين/هيدروجين أو حماية مغناطيس أو تنبؤ انهيار (quench). خصائص السوائل والموصلات الفائقة تقريبية؛ keff للـMLI ومعامل الغاز المتبقي وcp المتوسط قيم يختارها المستخدم وتتغير مع الظروف؛ إنثالبيات الإسالة مدخلات مستخدم لا قيم سائل حقيقي؛ Bc2(T) وJc تقريبات تعليمية. عند العمل الحقيقي راجع معايير وبيانات مصنّع ومهندساً مختصاً.</p><p class="desc" data-ar="مراجع: Barron, Cryogenic Systems؛ Timmerhaus &amp; Flynn, Cryogenic Process Engineering؛ بيانات NIST للخصائص الثرموفيزيائية للسوائل (Chemistry WebBook) وبرنامج NIST Cryogenics؛ Tinkham, Introduction to Superconductivity؛ Incropera لانتقال الحرارة والمبادلات ε-NTU. التفاصيل في المستندات المرتبطة أدناه." data-en="References: Barron, Cryogenic Systems; Timmerhaus &amp; Flynn, Cryogenic Process Engineering; NIST thermophysical fluid-property data (Chemistry WebBook) and the NIST Cryogenics programme; Tinkham, Introduction to Superconductivity; Incropera for heat transfer and ε-NTU exchangers. Details in the linked documents below.">مراجع: Barron, Cryogenic Systems؛ Timmerhaus &amp; Flynn, Cryogenic Process Engineering؛ بيانات NIST للخصائص الثرموفيزيائية للسوائل (Chemistry WebBook) وبرنامج NIST Cryogenics؛ Tinkham, Introduction to Superconductivity؛ Incropera لانتقال الحرارة والمبادلات ε-NTU. التفاصيل في المستندات المرتبطة أدناه.</p><p class="desc"><a href="docs/MODEL_NOTES.md" target="_blank" rel="noopener" data-ar="ملاحظات النماذج docs/MODEL_NOTES.md" data-en="Model notes docs/MODEL_NOTES.md">ملاحظات النماذج docs/MODEL_NOTES.md</a> · <a href="docs/REFERENCES.md" target="_blank" rel="noopener" data-ar="المراجع docs/REFERENCES.md" data-en="References docs/REFERENCES.md">المراجع docs/REFERENCES.md</a> · <a href="LICENSE" target="_blank" rel="noopener" data-ar="رخصة MIT ‏(LICENSE)" data-en="MIT license (LICENSE)">رخصة MIT ‏(LICENSE)</a> · <a href="https://webbook.nist.gov/" target="_blank" rel="noopener">NIST Chemistry WebBook</a></p></section>
+<section class="card" id="export"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-ar="تصدير النتائج" data-en="Export results">تصدير النتائج</span></h2><p class="desc" data-ar="تصدير كل المدخلات والمخرجات المحسوبة وإحصاءات CSV مع الوحدات والمصدر وحالة الصلاحية، وعلم العينة الاصطناعية إن وُجدت." data-en="Export all inputs, computed outputs and CSV statistics with units, source and validity, plus the synthetic-sample flag when present.">تصدير كل المدخلات والمخرجات المحسوبة وإحصاءات CSV مع الوحدات والمصدر وحالة الصلاحية، وعلم العينة الاصطناعية إن وُجدت.</p><div class="heroacts"><button class="btn" id="expCsvBtn" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button><button class="btn ghost" id="expJsonBtn" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button></div><p class="desc" id="expMsg" aria-live="polite"></p></section>
+</main>
+<footer><p><strong>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</strong> · LAB 48 · <span data-ar="المطور مرتضى / Developer Mortada — Developer: MURTAZA" data-en="المطور مرتضى / Developer Mortada — Developer: MURTAZA">المطور مرتضى / Developer Mortada — Developer: MURTAZA</span></p><p><span data-ar="التواصل:" data-en="Contact:">التواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p><p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-ar="منصة المطور مرتضى" data-en="Developer Mortada platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-cryogenics-superconductivity" target="_blank" rel="noopener" data-ar="المستودع" data-en="Repository">المستودع</a></p><p data-ar="نماذج تعليمية مبسطة موسومة — ليست تصميم سلامة أو ضغط أو أكسجين أو مغناطيس." data-en="Labelled simplified educational models — not safety, pressure, oxygen or magnet design.">نماذج تعليمية مبسطة موسومة — ليست تصميم سلامة أو ضغط أو أكسجين أو مغناطيس.</p></footer>
+</div>
+<button id="sabBtn" type="button" data-ar-aria="صابونة AI — مساعدة المختبر" data-en-aria="Sabouna AI — lab assistant" aria-label="صابونة AI — مساعدة المختبر" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"></span><span class="eye r"></span></button>
+<div id="sabPanel" role="dialog" data-ar-aria="صابونة AI" data-en-aria="Sabouna AI" aria-label="صابونة AI"><header><span id="sabTitle">صابونة AI</span><button class="btn ghost" id="sabClose" type="button" data-ar-aria="إغلاق" data-en-aria="Close" aria-label="إغلاق">✕</button></header><div id="sabMsgs" aria-live="polite"></div><div class="chips" id="sabChips"></div><form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" data-ar-aria="اسأل صابونة AI" data-en-aria="Ask Sabouna AI" aria-label="اسأل صابونة AI" data-ar-ph="اسأل صابونة AI…" data-en-ph="Ask Sabouna AI…" placeholder="اسأل صابونة AI…"><button class="btn" type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SIGMA=5.670374419e-8,MU0=4*Math.PI*1e-7;
+const FLUIDS={N2:{bp:77.36,hfg:199000,rho:808,ar:"نيتروجين سائل",en:"liquid nitrogen"},
+ He:{bp:4.22,hfg:20900,rho:125,ar:"هيليوم سائل",en:"liquid helium"},
+ H2:{bp:20.27,hfg:446000,rho:71,ar:"هيدروجين سائل",en:"liquid hydrogen"},
+ O2:{bp:90.19,hfg:213000,rho:1141,ar:"أكسجين سائل",en:"liquid oxygen"}};
+const MATS={NbTi:{tc:9.2,b20:14.5,jc0:3000},Nb3Sn:{tc:18,b20:28,jc0:2500},YBCO:{tc:92,b20:100,jc0:5000}};
+let lang="ar",S={warnings:{}},csvStats=null,csvSynthetic=true,csvPoints=null,csvError=null,logEntries=[],expMsgState=null,sabBusy=false;
+function fmt(x,d){if(x===null||x===undefined||typeof x!=="number"||!isFinite(x))return "—";d=(d===undefined?4:d);
+ if(x!==0&&(Math.abs(x)<1e-3||Math.abs(x)>=1e6))return x.toExponential(3);
+ let r=Number(x.toFixed(d));if(r===0&&x!==0)return x.toExponential(2);
+ return r.toLocaleString("en-US",{maximumFractionDigits:d});}
+function L(ar,en){return lang==="ar"?ar:en;}
+function setOut(id,val){const el=$(id);if(!el)return;el.textContent=fmt(val,Number(el.dataset.dec||4));}
+function setKpi(id,val,dec){const el=$(id);if(el)el.textContent=fmt(val,dec===undefined?3:dec);}
+const WARN_MOD={carnotWarn:"carnot",dewarWarn:"dewar",mliWarn:"mli",liqWarn:"liq",hxWarn:"hx",scWarn:"sc",coolWarn:"cool",csvWarn:"csv"};
+function showWarn(id,msgs){const el=$(id);if(!el)return;
+ S.warnings[WARN_MOD[id]||id]=msgs.slice();
+ if(!msgs.length){el.className="warn";el.textContent="";el.setAttribute("role","status");el.setAttribute("aria-live","polite");return;}
+ const hasErr=msgs.some(m=>m.err);
+ el.className="warn show "+(hasErr?"err":"note");
+ el.setAttribute("role",hasErr?"alert":"status");
+ el.setAttribute("aria-live",hasErr?"assertive":"polite");
+ el.textContent=msgs.map(m=>L(m.ar,m.en)).join(" ");}
+function readIns(ids){const o={};let ok=true;
+ for(const id of ids){const el=$(id);const raw=String(el.value).trim();const v=Number(raw);
+  const mn=Number(el.min),mx=Number(el.max);
+  const bad=(raw===""||!isFinite(v)||v<mn||v>mx);
+  el.classList.toggle("invalid",bad);
+  el.setAttribute("aria-invalid",String(bad));
+  const mod=moduleOf(id);if(mod!=="lab")el.setAttribute("aria-describedby",mod+"Warn");
+  if(bad)ok=false;o[id]=bad?null:v;}
+ return ok?o:null;}
+function markInvalid(...ids){for(const id of ids){const el=$(id);if(el){el.classList.add("invalid");el.setAttribute("aria-invalid","true");}}}
+const RANGE_WARN={ar:"قيمة خارج النطاق المسموح أو غير رقمية — صحّح المدخلات المظللة بالأحمر.",en:"A value is out of range or non-numeric — fix the red-highlighted inputs.",err:true};
+
+function computeCarnot(){const v=readIns(["carTh","carTc","carTm","carQc","carEta"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("carnotWarn",w);S.carnot=null;paintCarnot(null);return;}
+ if(v.carTc>=v.carTh){w.push({ar:"Tc يجب أن تكون أقل من Th — لا ثلاجة بلا فرق حرارة.",en:"Tc must be below Th — no refrigerator without a temperature difference.",err:true});markInvalid("carTc","carTh");
+  showWarn("carnotWarn",w);S.carnot=null;paintCarnot(null);return;}
+ const copC=v.carTc/(v.carTh-v.carTc);let wTot,w1=null,w2=null,mode="single";
+ if(v.carTc<v.carTm&&v.carTm<v.carTh){mode="staged";
+  const cop1=v.carEta*v.carTc/(v.carTm-v.carTc);w1=v.carQc/cop1;
+  const cop2=v.carEta*v.carTm/(v.carTh-v.carTm);w2=(v.carQc+w1)/cop2;wTot=w1+w2;
+ }else{w.push({ar:"Tm خارج (Tc, Th): عُرض نموذج المرحلة الواحدة فقط.",en:"Tm is outside (Tc, Th): single-stage model shown only."});
+  wTot=v.carQc/(v.carEta*copC);}
+ const copA=v.carQc/wTot;
+ S.carnot={copC,copA,w:wTot,qrej:v.carQc+wTot,fom:copA/copC,lift:v.carTh-v.carTc,w1,w2,th:v.carTh,tc:v.carTc,tm:v.carTm,qc:v.carQc,eta:v.carEta,etaPerStage:v.carEta,mode};
+ if(v.carEta>0.6)w.push({ar:"ηrel فوق 0.6 متفائلة جداً لمبردات عميقة حقيقية — تحقق من مصدرها.",en:"ηrel above 0.6 is very optimistic for real cryocoolers — check its source."});
+ showWarn("carnotWarn",w);paintCarnot(S.carnot);}
+function paintCarnot(r){setOut("oCarCopC",r&&r.copC);setOut("oCarCopA",r&&r.copA);setOut("oCarW",r&&r.w);
+ setOut("oCarQrej",r&&r.qrej);setOut("oCarFom",r&&r.fom);setOut("oCarLift",r&&r.lift);
+ setOut("oCarW1",r&&r.w1);setOut("oCarW2",r&&r.w2);}
+
+function computeDewar(){const v=readIns(["dewTh","dewTc","dewK","dewAcs","dewL","dewArad","dewEps","dewN","dewP","dewAlpha","dewInv"]);const w=[];
+ const fl=FLUIDS[$("dewFluid").value];
+ $("dewFluidNote").textContent=L(
+  `خصائص تقريبية موسومة لـ${fl.ar}: نقطة غليان ≈ ${fl.bp} K، حرارة كامنة ≈ ${fl.hfg/1000} kJ/kg، كثافة ≈ ${fl.rho} kg/m³ (قيم مرجعية تقريبية عند ضغط جوي، راجع NIST).`,
+  `Labelled approximate properties for ${fl.en}: boiling point ≈ ${fl.bp} K, latent heat ≈ ${fl.hfg/1000} kJ/kg, density ≈ ${fl.rho} kg/m³ (approximate reference values at atmospheric pressure; see NIST).`);
+ const nRawStr=String($("dewN").value).trim();const nRaw=Number(nRawStr);
+ const nFrac=nRawStr!==""&&isFinite(nRaw)&&!Number.isInteger(nRaw);
+ const fracWarn={ar:"عدد الدروع N يجب أن يكون عدداً صحيحاً — لا دروع كسرية، وقيمته في التصدير valid=false دائماً.",en:"Shield count N must be a whole number — no fractional shields, and its exported valid is always false.",err:true};
+ if(nFrac)markInvalid("dewN");
+ if(!v){w.push(RANGE_WARN);if(nFrac){w.push(fracWarn);markInvalid("dewN");}showWarn("dewarWarn",w);S.dewar=null;paintDewar(null);return;}
+ if(v.dewTc>=v.dewTh){w.push({ar:"Tc يجب أن تكون أقل من Th.",en:"Tc must be below Th.",err:true});
+  if(nFrac)w.push(fracWarn);markInvalid("dewTc","dewTh");if(nFrac)markInvalid("dewN");
+  showWarn("dewarWarn",w);S.dewar=null;paintDewar(null);return;}
+ if(nFrac){w.push(fracWarn);markInvalid("dewN");
+  showWarn("dewarWarn",w);S.dewar=null;paintDewar(null);return;}
+ const dT=v.dewTh-v.dewTc;
+ const qCond=v.dewK*v.dewAcs*dT/v.dewL;
+ const qRad=SIGMA*v.dewArad*(Math.pow(v.dewTh,4)-Math.pow(v.dewTc,4))/((v.dewN+1)*(2/v.dewEps-1));
+ const qGas=v.dewAlpha*v.dewArad*v.dewP*dT;
+ const qTot=qCond+qRad+qGas;
+ const kgDay=qTot*86400/fl.hfg, lDay=kgDay/fl.rho*1000;
+ const days=lDay>0?v.dewInv/lDay:null;
+ S.dewar={qCond,qRad,qGas,qTot,kgDay,lDay,days,share:qTot>0?qRad/qTot*100:0,fluid:$("dewFluid").value,fluidBp:fl.bp,fluidHfg:fl.hfg,fluidRho:fl.rho,tcDeviation:v.dewTc-fl.bp};
+ if(Math.abs(v.dewTc-fl.bp)>2)w.push({ar:`انحراف Tc عن نقطة غليان ${fl.ar} التقريبية (${fl.bp} K) أكبر من 2K — التبخر ما زال محسوباً بخصائص عند نقطة الغليان، فراجع الاتساق${$("dewFluid").value==="O2"?"؛ مع O2 خصوصاً لا تتجاهل هذا التحذير":""}.`,
+  en:`Tc deviates from the approximate boiling point of ${fl.en} (${fl.bp} K) by more than 2 K — boil-off still uses boiling-point properties, so check consistency${$("dewFluid").value==="O2"?"; with O2 especially do not ignore this warning":""}.`,err:$("dewFluid").value==="O2"});
+ const fluidCode=$("dewFluid").value;
+ if(fluidCode==="H2")w.push({ar:"سياق سلامة: الهيدروجين قابل للاشتعال — تنفيس قرب الضغط الجوي وتهوية، ليس وعاءً مغلقاً؛ هذا ليس تقييم سلامة.",en:"Safety context: hydrogen is flammable — vent near atmospheric pressure with ventilation, not a sealed vessel; this is not a safety assessment."});
+ else if(fluidCode==="O2")w.push({ar:"سياق سلامة: الأكسجين السائل يُغني الأكسجين حوله ويرفع خطر الاشتعال — تنفيس قرب الضغط الجوي، ليس وعاءً مغلقاً؛ هذا ليس تقييم سلامة.",en:"Safety context: liquid oxygen enriches surrounding oxygen and raises fire risk — vent near atmospheric pressure, not a sealed vessel; this is not a safety assessment."});
+ else w.push({ar:"سياق سلامة: الغاز المتبخر يزيح الهواء (خطر اختناق) — تنفيس قرب الضغط الجوي وتهوية، ليس وعاءً مغلقاً؛ هذا ليس تقييم سلامة.",en:"Safety context: boil-off gas displaces air (asphyxiation risk) — vent near atmospheric pressure with ventilation, not a sealed vessel; this is not a safety assessment."});
+ if(v.dewP>1)w.push({ar:"ضغط غاز متبقٍّ فوق 1 Pa يعني فراغاً ضعيفاً؛ نموذج α المبسّط قد يقلّل الحمل الحقيقي كثيراً.",en:"Residual pressure above 1 Pa means poor vacuum; the simplified α model may greatly understate the real load."});
+ showWarn("dewarWarn",w);paintDewar(S.dewar);}
+function paintDewar(r){setOut("oDewCond",r&&r.qCond);setOut("oDewRad",r&&r.qRad);setOut("oDewGas",r&&r.qGas);
+ setOut("oDewTot",r&&r.qTot);setOut("oDewKg",r&&r.kgDay);setOut("oDewLd",r&&r.lDay);
+ setOut("oDewDays",r&&r.days);setOut("oDewShare",r&&r.share);}
+
+function computeMli(){const v=readIns(["mliTh","mliTc","mliKeff","mliA","mliT1","mliT2"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("mliWarn",w);S.mli=null;paintMli(null);return;}
+ if(v.mliTc>=v.mliTh){w.push({ar:"Tc يجب أن تكون أقل من Th.",en:"Tc must be below Th.",err:true});markInvalid("mliTc","mliTh");
+  showWarn("mliWarn",w);S.mli=null;paintMli(null);return;}
+ const k=v.mliKeff*1e-6,dT=v.mliTh-v.mliTc;
+ const q1=k*v.mliA*dT/(v.mliT1/1000),q2=k*v.mliA*dT/(v.mliT2/1000);
+ S.mli={q1,q2,q_t1:q1,q_t2:q2,flux:q1/v.mliA,flux_t1:q1/v.mliA,flux_t2:q2/v.mliA,R:(v.mliT1/1000)/(k*v.mliA),R_t1:(v.mliT1/1000)/(k*v.mliA),R_t2:(v.mliT2/1000)/(k*v.mliA),ratio:q1>0?q2/q1:null,save:q1>0?(1-q2/q1)*100:null,change_pct:q1>0?(1-q2/q1)*100:null};
+ if(v.mliT2<v.mliT1)w.push({ar:"اتجاه المقارنة: t2 أرقّ من t1 فالحرارة تزيد والتغير سالب — ليس خفضاً.",en:"Comparison direction: t2 is thinner than t1, so heat increases and the change is negative — not a reduction."});
+ if(v.mliKeff>1000||S.mli.q1>10||S.mli.flux_t1>10)w.push({ar:"keff أو Q أو التدفق غير معقول لبطانية MLI جيدة الفراغ بهذه القيم — تحقق من الوحدات (µW/(m·K)) والفراغ.",en:"keff, Q or flux is implausible for a good-vacuum MLI blanket at these values — check units (µW/(m·K)) and vacuum."});
+ w.push({ar:"تذكير: keff نفسها للمقارنة ولا تمثل كل الظروف — تتغير مع الفراغ وكثافة الطبقات والحرارة والضغط الميكانيكي؛ ولا تُجمع مع ديوار ولا تعتمد على فراغه.",en:"Reminder: the same keff is used for the comparison and it does not represent all conditions — it varies with vacuum, layer density, temperature and compression; it is not added to the dewar and does not depend on its vacuum."});
+ showWarn("mliWarn",w);paintMli(S.mli);}
+function paintMli(r){setOut("oMliQ1",r&&r.q1);setOut("oMliQ2",r&&r.q2);setOut("oMliFlux",r&&r.flux);
+ setOut("oMliR",r&&r.R);setOut("oMliRatio",r&&r.ratio);setOut("oMliSave",r&&r.save);}
+
+function computeLiq(){const v=readIns(["liqH1","liqH2","liqHf","liqHg","liqR","liqT","liqP1","liqP2","liqEta"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("liqWarn",w);S.liq=null;paintLiq(null);return;}
+ let bad=false;
+ if(!(v.liqHf<v.liqHg)){w.push({ar:"يجب أن يكون hf < hg.",en:"hf must be below hg.",err:true});markInvalid("liqHf","liqHg");bad=true;}
+ if(v.liqH1<v.liqHf||v.liqH1>v.liqHg){w.push({ar:"h1 خارج [hf, hg]: كسر السائل خارج [0,1] في هذا النموذج — راجع الإنثالبيات.",en:"h1 is outside [hf, hg]: liquid fraction would leave [0,1] in this model — check the enthalpies.",err:true});markInvalid("liqH1");bad=true;}
+ if(v.liqP2<=v.liqP1){w.push({ar:"p2 يجب أن تتجاوز p1 للضغط.",en:"p2 must exceed p1 for compression.",err:true});markInvalid("liqP1","liqP2");bad=true;}
+ if(bad){showWarn("liqWarn",w);S.liq=null;paintLiq(null);return;}
+ const yRaw=(v.liqHg-v.liqH1)/(v.liqHg-v.liqHf);
+ const qcold=v.liqH2-v.liqH1;
+ const wSpec=v.liqR*v.liqT*Math.log(v.liqP2/v.liqP1)/v.liqEta/1000;
+ const inconsistent=(qcold<=0||v.liqH2<v.liqHg);
+ if(inconsistent){
+  w.push({ar:`دورة غير متسقة: ${v.liqH2<v.liqHg?"h2 < hg (بخار رجوع خارج المجدد لا يمكن أن يكون دون إنثالبي البخار المشبع عند الفاصل بمرجع واحد)":""}${v.liqH2<v.liqHg&&qcold<=0?" و":""}${qcold<=0?"qcold = h2−h1 ≤ 0 (لا أثر تبريد موجب)":""} — أُبطلت y وطاقة/كغ سائل وkg/kWh في اللوحة والتصدير، وبقي qcold وw للشرح فقط.`,
+   en:`Inconsistent cycle: ${v.liqH2<v.liqHg?"h2 < hg (return vapour leaving the recuperator cannot be below saturated-vapour enthalpy at the separator on one reference)":""}${v.liqH2<v.liqHg&&qcold<=0?" and ":""}${qcold<=0?"qcold = h2−h1 ≤ 0 (no positive refrigeration effect)":""} — y, energy/kg liquid and kg/kWh are invalidated in the dashboard and export; qcold and w remain for explanation only.`,err:true});
+  S.liq={y:null,qcold,w:wSpec,wLiq:null,kgKwh:null,ratio:null,consistent:false,pressureRatio:v.liqP2/v.liqP1};
+ }else{
+  const wLiq=yRaw>0?wSpec/yRaw:null;
+  S.liq={y:yRaw*100,qcold,w:wSpec,wLiq,kgKwh:wLiq?3600/wLiq:null,ratio:wSpec>0?qcold/wSpec:null,consistent:true,pressureRatio:v.liqP2/v.liqP1};
+  if(yRaw===0)w.push({ar:"كسر السائل صفر: h1 = hg، فلا سائل ينتج في هذا النموذج.",en:"Liquid fraction is zero: h1 = hg, so no liquid forms in this model."});
+  if(yRaw>=1)w.push({ar:"y = 100%: لا غاز راجع أصلاً — حدود غير واقعية لدورة Linde مستمرة.",en:"y = 100%: there is no return gas at all — an unrealistic limit for a continuous Linde cycle."});
+ }
+ if(v.liqP2/v.liqP1<1.1)w.push({ar:"نسبة ضغط ضئيلة (p2/p1 < 1.1): أثر JT شبه معدوم عملياً رغم الحساب.",en:"Tiny pressure ratio (p2/p1 < 1.1): the JT effect is practically negligible despite the arithmetic."});
+ if(qcold>2*(v.liqHg-v.liqHf))w.push({ar:"qcold ضخم نسبة إلى hg−hf — غير واقعي غالباً؛ راجع مرجع الإنثالبيات.",en:"qcold is huge relative to hg−hf — likely unrealistic; check the enthalpy reference."});
+ if(wSpec>2000)w.push({ar:"w ضخم (>2000 kJ/kg تغذية) — غير واقعي غالباً؛ راجع R وT ونسبة الضغط وηiso.",en:"w is huge (>2000 kJ/kg feed) — likely unrealistic; check R, T, pressure ratio and ηiso."});
+ if(v.liqP2>=100)w.push({ar:"ضغط طرد عالٍ: هذا تنبيه سياقي فقط، ليس تقييم سلامة أو تصميم ضغط.",en:"High discharge pressure: this is a contextual warning only, not a safety or pressure-design assessment."});
+ showWarn("liqWarn",w);paintLiq(S.liq);}
+function paintLiq(r){setOut("oLiqY",r&&r.y);setOut("oLiqQcold",r&&r.qcold);setOut("oLiqW",r&&r.w);
+ setOut("oLiqWliq",r&&r.wLiq);setOut("oLiqKgKwh",r&&r.kgKwh);setOut("oLiqRatio",r&&r.ratio);}
+
+function computeHx(){const v=readIns(["hxTh","hxTc","hxCh","hxCc","hxUA"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("hxWarn",w);S.hx=null;paintHx(null);return;}
+ if(v.hxTh<=v.hxTc){w.push({ar:"دخول الساخن يجب أن يتجاوز دخول البارد.",en:"Hot inlet must exceed cold inlet.",err:true});markInvalid("hxTh","hxTc");
+  showWarn("hxWarn",w);S.hx=null;paintHx(null);return;}
+ const cmin=Math.min(v.hxCh,v.hxCc),cmax=Math.max(v.hxCh,v.hxCc),cr=cmin/cmax,ntu=v.hxUA/cmin;
+ const type=$("hxType").value;let eps;
+ if(type==="parallel"){eps=(1-Math.exp(-ntu*(1+cr)))/(1+cr);}
+ else if(Math.abs(cr-1)<1e-12){eps=ntu/(1+ntu);}
+ else{const ex=Math.exp(-ntu*(1-cr));eps=(1-ex)/(1-cr*ex);}
+ const qmax=cmin*(v.hxTh-v.hxTc),q=eps*qmax;
+ const thOut=v.hxTh-q/v.hxCh,tcOut=v.hxTc+q/v.hxCc;
+ let dt1,dt2;
+ if(type==="parallel"){dt1=v.hxTh-v.hxTc;dt2=thOut-tcOut;}
+ else{dt1=v.hxTh-tcOut;dt2=thOut-v.hxTc;}
+ let lmtd=null;
+ if(dt1>0&&dt2>0){lmtd=Math.abs(dt1-dt2)<1e-9?dt1:(dt1-dt2)/Math.log(dt1/dt2);}
+ else w.push({ar:"تقارب حرارة صفري عند أحد الطرفين (ΔT طرفي ≤ 0): LMTD غير معرّفة/تؤول للصفر وتتطلب مساحة لا نهائية نظرياً — لذلك «—» مع هذا التفسير، لا صمت.",en:"Zero temperature approach at one end (terminal ΔT ≤ 0): LMTD is undefined/tends to zero and would need infinite area in theory — hence the dash with this explanation, not silence.",err:true});
+ S.hx={ntu,cr,eps,q,thOut,tcOut,lmtd,qmax,type,dt1,dt2};
+ if(eps>0.95)w.push({ar:"فعالية فوق 0.95 تتطلب UA ضخماً عملياً وتقارب حرارة شديداً — تحقق من الواقعية.",en:"Effectiveness above 0.95 needs very large UA and tight approach in practice — check realism."});
+ if(lmtd!==null&&Math.min(dt1,dt2)<0.1)w.push({ar:"تقارب طرفي شبه صفري (<0.1 K): LMTD صغيرة جداً والمساحة المطلوبة عملياً ضخمة.",en:"Near-zero terminal approach (<0.1 K): LMTD is very small and the practical area required is huge."});
+ showWarn("hxWarn",w);paintHx(S.hx);}
+function paintHx(r){setOut("oHxNtu",r&&r.ntu);setOut("oHxCr",r&&r.cr);setOut("oHxEps",r&&r.eps);
+ setOut("oHxQ",r&&r.q);setOut("oHxThout",r&&r.thOut);setOut("oHxTcout",r&&r.tcOut);
+ setOut("oHxLmtd",r&&r.lmtd);setOut("oHxQmax",r&&r.qmax);}
+
+function computeSc(){const v=readIns(["scTc","scB20","scJc0","scTop","scBop","scArea","scL","scIop"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("scWarn",w);S.sc=null;paintSc(null);return;}
+ const margin=v.scTc-v.scTop;
+ const bc2=v.scTop<v.scTc?v.scB20*(1-Math.pow(v.scTop/v.scTc,2)):0;
+ const bfrac=bc2>0?v.scBop/bc2:null;
+ const jc=(bc2>0&&v.scTop<v.scTc)?v.scJc0*Math.max(0,1-v.scTop/v.scTc)*Math.max(0,1-bfrac):0;
+ const ic=jc*v.scArea,load=ic>0?v.scIop/ic:null;
+ const eKJ=0.5*v.scL*v.scIop*v.scIop/1000;
+ const u=v.scBop*v.scBop/(2*MU0)/1e6;
+ S.sc={margin,bc2,bfrac,jc,ic,load,eKJ,u,material:$("scMat").value,quenchRisk:(ic===0&&v.scIop>0)||(ic>0&&v.scIop>=ic)};
+ if(v.scTop>=v.scTc)w.push({ar:"حرارة التشغيل عند Tc أو فوقها: لا موصلية فائقة في هذا النموذج.",en:"Operating temperature at or above Tc: no superconductivity in this model.",err:true});
+ else if(margin<1)w.push({ar:"هامش حرارة أقل من 1 K: تشغيل هش أمام أي تسرب حرارة.",en:"Temperature margin below 1 K: fragile operation against any heat leak."});
+ if(bc2>0&&v.scBop>=bc2)w.push({ar:"المجال عند Bc2(T) التقريبي أو فوقه: Jc التقريبي صفر.",en:"Field at or above approximate Bc2(T): approximate Jc is zero.",err:true});
+ if(ic===0&&v.scIop>0)w.push({ar:"Ic التقريبي صفر والتيار I > 0: انهيار (quench) حتمي في هذا النموذج — مؤشر خطر تعليمي فقط، ليس تنبؤاً ولا تصميم حماية.",en:"Approximate Ic is zero while current I > 0: quench is certain in this model — an educational risk indicator only, not a prediction or protection design.",err:true});
+ else if(ic>0&&v.scIop>=ic)w.push({ar:`التيار عند Ic التقريبي أو فوقه (نسبة الحمل ${fmt(load,3)} ≥ 1): خطر انهيار (quench) — مؤشر خطر تعليمي فقط، ليس تنبؤاً ولا تصميم حماية.`,en:`Current at or above approximate Ic (load ratio ${fmt(load,3)} ≥ 1): quench risk — an educational risk indicator only, not a prediction or protection design.`,err:true});
+ if(bfrac!==null&&bfrac>1)w.push({ar:`B/Bc2 = ${fmt(bfrac,3)} > 1 صراحةً: فوق المجال الحرج التقريبي.`,en:`B/Bc2 = ${fmt(bfrac,3)} > 1 explicitly: above the approximate critical field.`,err:true});
+ if(load!==null&&load>1)w.push({ar:`نسبة الحمل I/Ic = ${fmt(load,3)} > 1 صراحةً.`,en:`Load ratio I/Ic = ${fmt(load,3)} > 1 explicitly.`,err:true});
+ if(eKJ>1000)w.push({ar:"طاقة مخزنة كبيرة (>1 MJ): عند الانهيار تتحول لحرارة وقوى كهرومغناطيسية خطرة — خارج هذا النموذج، ليس تصميم حماية.",en:"Large stored energy (>1 MJ): on quench it becomes heat and dangerous electromagnetic forces — outside this model, not protection design."});
+ if($("scMat").value==="YBCO")w.push({ar:"YBCO: Bc2 شديد الاعتماد على اتجاه المجال (anisotropy) — قيمة واحدة هنا تقريب تعليمي فقط.",en:"YBCO: Bc2 depends strongly on field orientation (anisotropy) — the single value here is an educational approximation only."});
+ w.push({ar:"تذكير: Jc0 مقياس T=0/B=0 لا تشغيل، وA موصل فائق وحده، والهامش إلى Tc لا Tcs، وB/L/I مستقلة بلا خط حمل.",en:"Reminder: Jc0 is a T=0/B=0 scale, not operating; A is superconductor only; margin is to Tc, not Tcs; B/L/I are independent with no load line."});
+ if(load!==null&&load>0.8&&load<1)w.push({ar:"نسبة الحمل فوق 0.8 من Ic التقريبي: هامش ضيق.",en:"Load ratio above 0.8 of approximate Ic: narrow margin."});
+ showWarn("scWarn",w);paintSc(S.sc);}
+function paintSc(r){setOut("oScMargin",r&&r.margin);setOut("oScBc2",r&&r.bc2);setOut("oScBfrac",r&&r.bfrac);
+ setOut("oScJc",r&&r.jc);setOut("oScIc",r&&r.ic);setOut("oScLoad",r&&r.load);
+ setOut("oScE",r&&r.eKJ);setOut("oScU",r&&r.u);}
+
+function computeCool(){const v=readIns(["coolM","coolCp","coolTs","coolTe","coolP","coolUtil"]);const w=[];
+ if(!v){w.push(RANGE_WARN);showWarn("coolWarn",w);S.cool=null;paintCool(null);return;}
+ if(v.coolTs<=v.coolTe){w.push({ar:"حرارة البدء يجب أن تتجاوز حرارة الهدف.",en:"Start temperature must exceed target temperature.",err:true});markInvalid("coolTs","coolTe");
+  showWarn("coolWarn",w);S.cool=null;paintCool(null);return;}
+ const dT=v.coolTs-v.coolTe,E=v.coolM*v.coolCp*dT,tH=E/v.coolP/3600;
+ const ln2Reachable=v.coolTe>=77.36;
+ const kg=ln2Reachable?E/(199000*v.coolUtil):null,lit=kg===null?null:kg/808*1000;
+ S.cool={eMJ:E/1e6,tH,rate:tH>0?dT/tH:null,kg,lit,dT,ln2Reachable,ln2Hfg:199000,ln2Rho:808,ln2Bp:77.36};
+ if(!ln2Reachable)w.push({ar:"هدف دون 77.36K: النيتروجين السائل وحده عند ضغط جوي لا يبلغه — أُبطلت كمية LN2 (kg/L) وبقيت E وt و المعدل تقديرات. يلزم مبرد/سائل أبرد أو ضغط مخفض خارج النموذج.",en:"Target below 77.36 K: liquid nitrogen alone at atmospheric pressure cannot reach it — the LN2 quantity (kg/L) is invalidated while E, t and rate remain estimates. A colder cryogen/cooler or reduced pressure, outside this model, would be needed.",err:true});
+ w.push({ar:"تذكير: cp يتغير بقوة مع الحرارة؛ cp المتوسط يحدد النتيجة. ηuse كسر حرارة كامنة نافع فقط، وPnet متوسط زمني بلا تسرب منفصل والقدرة تتغير مع الحرارة — تقدير تعليمي لا جدول تبريد.",en:"Reminder: cp varies strongly with temperature; average cp drives the result. ηuse is the useful latent-heat fraction only, and Pnet is a time average with no separate leak while capacity varies with temperature — an educational estimate, not a cooldown schedule."});
+ showWarn("coolWarn",w);paintCool(S.cool);}
+function paintCool(r){setOut("oCoolE",r&&r.eMJ);setOut("oCoolT",r&&r.tH);setOut("oCoolRate",r&&r.rate);
+ setOut("oCoolKg",r&&r.kg);setOut("oCoolL",r&&r.lit);setOut("oCoolDt",r&&r.dT);}
+
+function syntheticCsv(){let rows=["time_s,temp_K"];
+ for(let t=0;t<=600;t+=60){const T=77+223*Math.exp(-t/240);rows.push(t+","+T.toFixed(2));}
+ return rows.join("\n");}
+function parseCsv(text){const rawLines=String(text).replace(/^\uFEFF/,"").split(/\r?\n/);
+ const entries=[];rawLines.forEach((s,i)=>{if(s.trim().length)entries.push({line:i+1,text:s.trim()});});
+ if(!entries.length)return{error:{ar:"لا بيانات: الصق CSV أو حمّل العينة الاصطناعية الموسومة.",en:"No data: paste CSV or load the labelled synthetic sample."}};
+ const head=entries[0].text.split(",").map(s=>s.trim());
+ if(head.length!==2||head[0]!=="time_s"||head[1]!=="temp_K")
+  return{error:{ar:`السطر ${entries[0].line}: الترويسة يجب أن تكون time_s,temp_K بالضبط.`,en:`Line ${entries[0].line}: header must be exactly time_s,temp_K.`}};
+ if(entries.length-1>5000)return{error:{ar:"أكثر من 5000 نقطة مرفوض — قلّل البيانات.",en:"More than 5000 points rejected — reduce the data."}};
+ const DEC=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+ const pts=[];
+ for(let i=1;i<entries.length;i++){const ln=entries[i].line;const parts=entries[i].text.split(",");
+  if(parts.length!==2)return{error:{ar:`السطر ${ln}: عمودان فقط مطلوبان.`,en:`Line ${ln}: exactly two columns required.`}};
+  const tRaw=parts[0].trim(),kRaw=parts[1].trim();
+  if(!DEC.test(tRaw)||!DEC.test(kRaw))
+   return{error:{ar:`السطر ${ln}: قيمة غير عشرية صريحة مرفوضة (hex وغيره مرفوض).`,en:`Line ${ln}: non-plain-decimal value rejected (hex and similar rejected).`}};
+  const tv=Number(tRaw),k=Number(kRaw);
+  if(!isFinite(tv)||!isFinite(k))
+   return{error:{ar:`السطر ${ln}: قيمة غير منتهية مرفوضة.`,en:`Line ${ln}: non-finite value rejected.`}};
+  if(tv<0)return{error:{ar:`السطر ${ln}: زمن سالب مرفوض.`,en:`Line ${ln}: negative time rejected.`}};
+  if(k<=0||k>400)return{error:{ar:`السطر ${ln}: حرارة خارج (0, 400] K مرفوضة.`,en:`Line ${ln}: temperature outside (0, 400] K rejected.`}};
+  if(pts.length&&tv<=pts[pts.length-1].t)
+   return{error:{ar:`السطر ${ln}: الزمن يجب أن يتزايد بصرامة — مكرر أو غير متزايد مرفوض.`,en:`Line ${ln}: time must strictly increase — duplicate or non-increasing rejected.`}};
+  pts.push({t:tv,k});}
+ if(pts.length<3)return{error:{ar:"ثلاث نقاط على الأقل مطلوبة.",en:"At least three points are required."}};
+ return{pts};}
+function computeCsv(){const tbEl=$("csvTbath");const tbRaw=String(tbEl.value).trim();const tb=Number(tbRaw);
+ const tbBad=(tbRaw===""||!isFinite(tb)||tb<0||tb>399);
+ tbEl.classList.toggle("invalid",tbBad);tbEl.setAttribute("aria-invalid",String(tbBad));
+ tbEl.setAttribute("aria-describedby","csvWarn");
+ const res=parseCsv($("csvText").value);const w=[];
+ $("csvSynthTag").style.display=csvSynthetic?"":"none";
+ const csvBad=!!res.error;
+ $("csvText").classList.toggle("invalid",csvBad);
+ $("csvText").setAttribute("aria-invalid",String(csvBad));
+ $("csvText").setAttribute("aria-describedby","csvWarn");
+ if(res.error||tbBad){csvStats=null;csvPoints=null;csvError=res.error||RANGE_WARN;
+  if(res.error)w.push({...res.error,err:true});
+  if(tbBad)w.push({ar:"Tbath فارغة أو خارج النطاق مرفوضة ومظللة — أدخل حرارة حمام.",en:"Empty or out-of-range Tbath is rejected and highlighted — enter a bath temperature.",err:true});
+  showWarn("csvWarn",w);paintCsv(null);drawCsvChart();updateCsvSummary();return;}
+ csvError=null;const pts=res.pts;csvPoints=pts;
+ const n=pts.length,t0=pts[0].t,dur=pts[n-1].t-t0;
+ let avg=dur>0?(pts[0].k-pts[n-1].k)/dur*60:null;
+ const lastDt=pts[n-1].t-pts[n-2].t;
+ let last=lastDt>0?(pts[n-2].k-pts[n-1].k)/lastDt*60:null;
+ if((avg!==null&&!isFinite(avg))||(last!==null&&!isFinite(last))){
+  if(avg!==null&&!isFinite(avg))avg=null;
+  if(last!==null&&!isFinite(last))last=null;
+  w.push({ar:"معدل تبريد فاض عددياً (فترة زمنية متناهية الصغر) فأُبطل المعدل الفائض بصدق بدل عرض قيمة لا نهائية.",en:"A cooling rate overflowed numerically (vanishingly small time interval), so the overflowing rate is honestly invalidated instead of showing an infinite value.",err:true});}
+ let tau=null,rmse=null,A=null;
+ if(pts.every(p=>p.k>tb)){
+  const durScale=dur>0?dur:1;
+  const xs=pts.map(p=>(p.t-t0)/durScale),ys=pts.map(p=>Math.log(p.k-tb));
+  const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}
+  const slope=sxx>0?sxy/sxx:null;
+  const overflowWarn={ar:"الملاءمة فاضت عددياً (τ أو A أو RMSE خارج النطاق القابل للتمثيل) رغم تقييس الانحدار بالمدة، فأُبطلت الملاءمة بصدق وبقيت المعدلات محسوبة.",en:"The fit overflowed numerically (τ, A or RMSE outside the representable range) despite duration-scaled regression, so the fit is honestly invalidated while rates remain computed.",err:true};
+  if(slope!==null&&isFinite(slope)&&slope<0){const tauCand=-durScale/slope;const aCand=Math.exp(my-slope*mx);
+   if(isFinite(tauCand)&&tauCand>0&&isFinite(aCand)){tau=tauCand;A=aCand;
+    let se=0;for(const p of pts){const pred=tb+A*Math.exp(-(p.t-t0)/tau);se+=(p.k-pred)*(p.k-pred);}
+    rmse=Math.sqrt(se/n);
+    if(!isFinite(rmse)){tau=null;A=null;rmse=null;w.push(overflowWarn);}}
+   else w.push(overflowWarn);}
+  else if(slope===0&&ys[ys.length-1]<ys[0])w.push(overflowWarn);
+  else if(slope!==null&&isFinite(slope))w.push({ar:"ميل ln(T−Tbath) غير سالب: لا ملاءمة أسية متناقصة لهذه البيانات.",en:"Slope of ln(T−Tbath) is not negative: no decaying exponential fit for this data."});
+  else w.push(overflowWarn);
+ }else w.push({ar:"بعض النقاط عند Tbath أو دونها: ln(T−Tbath) غير معرّف، فالملاءمة غير متاحة (المعدلات ما زالت محسوبة). Tbath مفترضة لا مُلاءمة.",en:"Some points are at or below Tbath: ln(T−Tbath) is undefined, so the fit is unavailable (rates are still computed). Tbath is assumed, not fitted."});
+ csvStats={n,dur,t0:pts[0].k,t1:pts[n-1].k,avg,last,tau,rmse,A,tbath:tb,tStart:t0,tEnd:pts[n-1].t,synthetic:csvSynthetic};
+ if(csvSynthetic)w.push({ar:"هذه عينة اصطناعية موسومة للتعليم، ليست قياساً. A سعة عند أول نقطة t0.",en:"This is a labelled synthetic sample for teaching, not a measurement. A is the amplitude at the first point t0."});
+ showWarn("csvWarn",w);paintCsv(csvStats);drawCsvChart();updateCsvSummary();}
+function updateCsvSummary(){const el=$("csvSummary");if(!el)return;
+ el.textContent=csvStats?L(`ملخص الرسم: ${csvStats.n} نقطة من ${fmt(csvStats.tStart,1)} إلى ${fmt(csvStats.tEnd,1)} s، حرارة ${fmt(csvStats.t0,2)} إلى ${fmt(csvStats.t1,2)} K، τ=${fmt(csvStats.tau,1)} s، A عند t0=${fmt(csvStats.A,2)} K، Tbath=${fmt(csvStats.tbath,2)} K${csvStats.synthetic?" (اصطناعية موسومة)":""}.`,
+  `Chart summary: ${csvStats.n} points from ${fmt(csvStats.tStart,1)} to ${fmt(csvStats.tEnd,1)} s, temperature ${fmt(csvStats.t0,2)} to ${fmt(csvStats.t1,2)} K, τ=${fmt(csvStats.tau,1)} s, A at t0=${fmt(csvStats.A,2)} K, Tbath=${fmt(csvStats.tbath,2)} K${csvStats.synthetic?" (labelled synthetic)":""}.`)
+  :L("ملخص الرسم: لا بيانات CSV صالحة حالياً.","Chart summary: no valid CSV data currently.");}
+function paintCsv(r){setOut("oCsvN",r&&r.n);setOut("oCsvDur",r&&r.dur);setOut("oCsvT0",r&&r.t0);
+ setOut("oCsvT1",r&&r.t1);setOut("oCsvAvg",r&&r.avg);setOut("oCsvLast",r&&r.last);
+ setOut("oCsvTau",r&&r.tau);setOut("oCsvRmse",r&&r.rmse);}
+
+function paintDashboard(){
+ const c=S.carnot,d=S.dewar,m=S.mli,l=S.liq,h=S.hx,s=S.sc,co=S.cool;
+ const lab=$("kCopALab");
+ if(lab){const staged=c&&c.mode==="staged";
+  lab.dataset.ar=c?(staged?"COP الفعلي (مرحلتان)":"COP الفعلي (مرحلة واحدة)"):"COP الفعلي";
+  lab.dataset.en=c?(staged?"Actual COP (two-stage)":"Actual COP (single-stage)"):"Actual COP";
+  lab.textContent=lang==="ar"?lab.dataset.ar:lab.dataset.en;}
+ setKpi("kCopC",c&&c.copC,4);setKpi("kCopA",c&&c.copA,4);setKpi("kWin",c&&c.w,2);setKpi("kQrej",c&&c.qrej,2);
+ setKpi("kDewarQ",d&&d.qTot,4);setKpi("kBoil",d&&d.lDay,3);setKpi("kDepl",d&&d.days,1);
+ setKpi("kMliQ",m&&m.q_t1,4);setKpi("kLiqY",l&&l.y,2);setKpi("kJtW",l&&l.w,1);
+ setKpi("kHxQ",h&&h.q,1);setKpi("kHxEps",h&&h.eps,4);
+ setKpi("kMargin",s&&s.margin,2);setKpi("kBc2",s&&s.bc2,2);setKpi("kIc",s&&s.ic,1);setKpi("kEst",s&&s.eKJ,2);
+ setKpi("kCoolE",co&&co.eMJ,3);setKpi("kCoolT",co&&co.tH,2);
+ const sum=$("dashSummary");
+ const tcOos=c&&(c.tc<4||c.tc>Math.max(20,c.th*0.95));
+ if(sum)sum.textContent=c?L(`ملخص الرسم: COP كارنو ${fmt(c.copC,4)} وCOP فعلي ${c.mode==="staged"?"مرحلتان":"مرحلة واحدة"} ${fmt(c.copA,4)} عند Tc=${fmt(c.tc,1)} K وTh=${fmt(c.th,1)} K.${tcOos?" نقطة Tc خارج مقياس الرسم — مثبتة عند الحافة وموسومة صراحةً «خارج المقياس».":""}`,
+   `Chart summary: Carnot COP ${fmt(c.copC,4)} and ${c.mode==="staged"?"two-stage":"single-stage"} actual COP ${fmt(c.copA,4)} at Tc=${fmt(c.tc,1)} K, Th=${fmt(c.th,1)} K.${tcOos?" The Tc point is outside the chart scale — pinned at the edge and explicitly labelled out of scale.":""}`)
+  :L("ملخص الرسم: بيانات كارنو غير صالحة — لا منحنى.","Chart summary: Carnot data invalid — no curve.");}
+function computeAll(){computeCarnot();computeDewar();computeMli();computeLiq();computeHx();computeSc();computeCool();computeCsv();paintDashboard();drawDashChart();}
+function logEvent(ar,en){const ts=Date.now();
+ const time=new Date(ts).toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB");
+ logEntries.unshift({ar,en,time,ts});logEntries=logEntries.slice(0,30);renderLog();}
+function renderLog(){const ul=$("eventLog");ul.dir=lang==="ar"?"rtl":"ltr";
+ ul.innerHTML=logEntries.map(e=>{
+  const t=e.ts?new Date(e.ts).toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB"):e.time;
+  return `<li dir="${lang==="ar"?"rtl":"ltr"}">[${t}] ${lang==="ar"?e.ar:e.en}</li>`;}).join("");}
+
+/* ---------- charts (canvas, labelled axes) ---------- */
+function setupCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,1.5);
+ const w=cv.clientWidth||600,h=cv.clientHeight||280;
+ const key=w+"x"+h+"@"+dpr;
+ if(cv.dataset.sizeKey!==key){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.dataset.sizeKey=key;}
+ const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);return{ctx,w,h};}
+function axes(ctx,w,h,pad,xlab,ylab){ctx.strokeStyle="rgba(125,211,252,.55)";ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,h-pad.b);ctx.lineTo(w-pad.r,h-pad.b);ctx.stroke();
+ ctx.fillStyle="#a9bedd";ctx.font="12px system-ui";ctx.textAlign="center";
+ ctx.fillText(xlab,(pad.l+w-pad.r)/2,h-6);
+ ctx.save();ctx.translate(14,(pad.t+h-pad.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylab,0,0);ctx.restore();}
+function drawDashChart(){const cv=$("dashChart");if(!cv||!cv.clientWidth)return;
+ const{ctx,w,h}=setupCanvas(cv);const pad={l:52,r:16,t:26,b:36};
+ const c=S.carnot;
+ axes(ctx,w,h,pad,L("حرارة الخزان البارد Tc (K)","Cold reservoir Tc (K)"),"COP (log)");
+ if(!c){ctx.fillStyle="#fca5a5";ctx.font="14px system-ui";ctx.textAlign="center";
+  ctx.fillText(L("بيانات كارنو غير صالحة — صحّح المدخلات","Invalid Carnot data — fix the inputs"),w/2,h/2);return;}
+ const th=c.th,eta=c.eta;
+ const xMin=4,xMax=Math.max(20,th*0.95);
+ const copAtMax=xMax/(th-xMax);
+ let yMax=Math.max(1.3,Math.ceil(Math.log10(Math.max(copAtMax,1))*10)/10);
+ const clipped=yMax>4;if(clipped)yMax=4;
+ const yMin=-2.3;
+ const X=tv=>pad.l+(tv-xMin)/(xMax-xMin)*(w-pad.l-pad.r);
+ const Y=cop=>{const ly=Math.max(yMin,Math.min(yMax,Math.log10(Math.max(cop,1e-9))));
+  return pad.t+(yMax-ly)/(yMax-yMin)*(h-pad.t-pad.b);};
+ ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,w-pad.l-pad.r,h-pad.t-pad.b);ctx.clip();
+ const line=(fn,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.4;ctx.beginPath();let started=false;
+  for(let i=0;i<=90;i++){const tv=xMin+(xMax-xMin)*i/90;if(tv>=th)break;const cop=fn(tv);
+   const x=X(tv),y=Y(cop);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}ctx.stroke();};
+ line(tv=>tv/(th-tv),"#34d399");line(tv=>eta*tv/(th-tv),"#a78bfa");
+ ctx.restore();
+ ctx.strokeStyle="rgba(125,211,252,.16)";ctx.fillStyle="#a9bedd";ctx.font="11px system-ui";ctx.textAlign="right";
+ for(let pwr=Math.ceil(yMin);pwr<=Math.floor(yMax);pwr++){const y=pad.t+(yMax-pwr)/(yMax-yMin)*(h-pad.t-pad.b);
+  ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+  ctx.fillText(String(Math.pow(10,pwr)),pad.l-6,y+4);}
+ ctx.textAlign="center";
+ for(let i=0;i<=4;i++){const tv=xMin+(xMax-xMin)*i/4;ctx.fillText(fmt(tv,0),X(tv),h-pad.b+16);}
+ axes(ctx,w,h,pad,L("حرارة الخزان البارد Tc (K)","Cold reservoir Tc (K)"),"COP (log)");
+ const legend=(text,y,color)=>{ctx.fillStyle=color;ctx.textAlign="left";
+  let size=12;ctx.font=size+"px system-ui";const maxW=Math.max(40,w-pad.r-(pad.l+8));
+  while(size>9&&ctx.measureText(text).width>maxW){size-=1;ctx.font=size+"px system-ui";}
+  let t=text;while(t.length>4&&ctx.measureText(t).width>maxW)t=t.slice(0,-2).trimEnd()+"…";
+  ctx.fillText(t,pad.l+8,y);};
+ legend(L("COP كارنو","Carnot COP"),pad.t+2,"#34d399");
+ legend(L("COP فعلي (مرحلة واحدة)","Actual COP (single-stage)"),pad.t+18,"#a78bfa");
+ if(clipped)legend(L("المقياس مقصوص عند COP=10000","Scale clipped at COP=10000"),pad.t+34,"#fbbf24");
+ const xRaw=X(Math.max(xMin,Math.min(xMax,c.tc))),x=Math.max(pad.l+7,Math.min(w-pad.r-7,xRaw));
+ const y=Math.max(pad.t+7,Math.min(h-pad.b-7,Y(c.copC)));
+ ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+ ctx.strokeStyle="rgba(251,191,36,.6)";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,h-pad.b);ctx.stroke();
+ ctx.fillStyle="#fbbf24";
+ const tcOos=c.tc<xMin||c.tc>xMax;
+ const label="Tc="+fmt(c.tc,1)+" K"+(tcOos?L(c.tc<xMin?" (◀ خارج المقياس)":" (خارج المقياس ▶)",c.tc<xMin?" (◀ out of scale)":" (out of scale ▶)"):"");
+ const lw=ctx.measureText(label).width;
+ const lx=Math.max(pad.l+lw/2,Math.min(w-pad.r-lw/2,x));
+ ctx.textAlign="center";ctx.fillText(label,lx,Math.max(pad.t+40,y-12));}
+function tickFmt(v,span){if(!isFinite(v))return "—";
+ if(Math.abs(v)>=1e6||(span>0&&span<0.01&&v!==0))return v.toExponential(2);
+ const dec=span>=100?0:span>=10?1:span>=1?2:3;
+ return Number(v.toFixed(dec)).toLocaleString("en-US",{maximumFractionDigits:dec});}
+function drawCsvChart(){const cv=$("csvChart");if(!cv||!cv.clientWidth)return;
+ const{ctx,w,h}=setupCanvas(cv);const pad={l:56,r:16,t:22,b:36};
+ axes(ctx,w,h,pad,L("الزمن (s)","Time (s)"),L("الحرارة (K)","Temperature (K)"));
+ if(!csvPoints||!csvPoints.length){ctx.fillStyle="#a9bedd";ctx.font="13px system-ui";ctx.textAlign="center";
+  ctx.fillText(L("لا بيانات صالحة للرسم","No valid data to plot"),w/2,h/2);return;}
+ const pts=csvPoints;
+ let tMin=pts[0].t,tMax=pts[0].t,kMin=pts[0].k,kMax=pts[0].k;
+ for(const p of pts){if(p.t<tMin)tMin=p.t;if(p.t>tMax)tMax=p.t;if(p.k<kMin)kMin=p.k;if(p.k>kMax)kMax=p.k;}
+ if(csvStats){kMin=Math.min(kMin,csvStats.tbath);kMax=Math.max(kMax,csvStats.tbath);}
+ if(tMax===tMin)tMax=tMin+1;
+ const span=Math.max(kMax-kMin,0.001);kMin-=span*0.08;kMax+=span*0.08;
+ const X=tv=>pad.l+(tv-tMin)/(tMax-tMin)*(w-pad.l-pad.r);
+ const Y=k=>pad.t+(kMax-k)/(kMax-kMin)*(h-pad.t-pad.b);
+ ctx.strokeStyle="rgba(125,211,252,.16)";ctx.fillStyle="#a9bedd";ctx.font="11px system-ui";ctx.textAlign="right";
+ for(let i=0;i<=4;i++){const k=kMin+(kMax-kMin)*i/4,y=Y(k);
+  ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(tickFmt(k,kMax-kMin),pad.l-6,y+4);}
+ ctx.textAlign="center";
+ for(let i=0;i<=4;i++){const tv=tMin+(tMax-tMin)*i/4;ctx.fillText(tickFmt(tv,tMax-tMin),X(tv),h-pad.b+16);}
+ axes(ctx,w,h,pad,L("الزمن (s)","Time (s)"),L("الحرارة (K)","Temperature (K)"));
+ ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,w-pad.l-pad.r,h-pad.t-pad.b);ctx.clip();
+ if(csvStats){const yb=Y(csvStats.tbath);
+  ctx.strokeStyle="rgba(251,191,36,.8)";ctx.setLineDash([5,4]);ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(pad.l,yb);ctx.lineTo(w-pad.r,yb);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#fbbf24";ctx.font="11px system-ui";ctx.textAlign="right";
+  ctx.fillText("Tbath="+tickFmt(csvStats.tbath,kMax-kMin)+" K",w-pad.r-4,Math.max(pad.t+12,yb-5));}
+ if(csvStats&&csvStats.tau&&csvStats.A){ctx.strokeStyle="#a78bfa";ctx.lineWidth=2.4;ctx.beginPath();
+  for(let i=0;i<=80;i++){const tv=tMin+(tMax-tMin)*i/80;
+   const T=csvStats.tbath+csvStats.A*Math.exp(-(tv-csvStats.tStart)/csvStats.tau);
+   const x=X(tv),y=Y(T);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+ ctx.strokeStyle="#7dd3fc";ctx.lineWidth=2;ctx.beginPath();
+ pts.forEach((p,i)=>{const x=X(p.t),y=Y(p.k);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ ctx.fillStyle="#34d399";for(const p of pts){ctx.beginPath();ctx.arc(X(p.t),Y(p.k),3.4,0,7);ctx.fill();}
+ ctx.restore();
+ if(csvStats&&csvStats.tau){ctx.fillStyle="#a78bfa";ctx.font="12px system-ui";ctx.textAlign="left";
+  ctx.fillText(L("ملاءمة أسية τ=","Exponential fit τ=")+fmt(csvStats.tau,1)+" s",pad.l+8,pad.t+4);}}
+/* ---------- hero scene: boiling dewar + levitating superconducting disc (schematic) ---------- */
+const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let heroVisible=true;
+function drawHero(t){const cv=$("heroScene");if(!cv||!cv.clientWidth)return;
+ const{ctx,w,h}=setupCanvas(cv);const time=reduced?1200:t;
+ // snowflakes
+ ctx.strokeStyle="rgba(186,230,253,.75)";ctx.lineWidth=1.4;
+ for(let i=0;i<26;i++){const sx=(i*97)%w;const sy=((i*61)+(reduced?0:time*0.018*(1+i%3)))%(h+20)-10;
+  const r=3+(i%3);ctx.beginPath();
+  for(let a=0;a<3;a++){const ang=a*Math.PI/3+time*0.0004*(i%2?1:-1);
+   ctx.moveTo(sx-r*Math.cos(ang),sy-r*Math.sin(ang));ctx.lineTo(sx+r*Math.cos(ang),sy+r*Math.sin(ang));}ctx.stroke();}
+ // dewar vessel (left)
+ const dx=w*0.16,dy=h*0.2,dw=Math.min(150,w*0.26),dh=h*0.62;
+ ctx.strokeStyle="rgba(125,211,252,.9)";ctx.lineWidth=2.4;
+ ctx.beginPath();ctx.moveTo(dx+dw*0.32,dy);ctx.lineTo(dx+dw*0.32,dy+dh*0.16);
+ ctx.quadraticCurveTo(dx,dy+dh*0.3,dx,dy+dh*0.55);ctx.lineTo(dx,dy+dh*0.9);
+ ctx.quadraticCurveTo(dx,dy+dh,dx+dw*0.2,dy+dh);ctx.lineTo(dx+dw*0.8,dy+dh);
+ ctx.quadraticCurveTo(dx+dw,dy+dh,dx+dw,dy+dh*0.9);ctx.lineTo(dx+dw,dy+dh*0.55);
+ ctx.quadraticCurveTo(dx+dw,dy+dh*0.3,dx+dw*0.68,dy+dh*0.16);ctx.lineTo(dx+dw*0.68,dy);ctx.stroke();
+ const level=dy+dh*0.52+Math.sin(time*0.002)*2;
+ const grad=ctx.createLinearGradient(0,level,0,dy+dh);
+ grad.addColorStop(0,"rgba(125,211,252,.75)");grad.addColorStop(1,"rgba(52,211,153,.45)");
+ ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(dx+3,level);
+ for(let x=0;x<=dw-6;x+=8)ctx.lineTo(dx+3+x,level+Math.sin(time*0.004+x*0.09)*2.4);
+ ctx.lineTo(dx+dw-3,dy+dh-3);ctx.lineTo(dx+3,dy+dh-3);ctx.closePath();ctx.fill();
+ // bubbles
+ ctx.fillStyle="rgba(255,255,255,.85)";
+ for(let i=0;i<22;i++){const bx=dx+8+((i*37)%Math.max(10,dw-16));
+  const prog=((time*0.00012*(1+i%4))+i/22)%1;
+  const by=dy+dh-6-prog*(dy+dh-level-4);
+  ctx.beginPath();ctx.arc(bx+Math.sin(time*0.003+i)*2,by,1.6+(i%3),0,7);ctx.fill();}
+ // vapour wisps
+ ctx.strokeStyle="rgba(226,246,255,.55)";ctx.lineWidth=2;
+ for(let i=0;i<3;i++){ctx.beginPath();const vx=dx+dw*(0.4+i*0.1);
+  for(let s=0;s<=20;s++){const yy=dy-s*2.2;const xx=vx+Math.sin(time*0.003+s*0.45+i*2)*(3+s*0.35);
+   if(s===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();}
+ ctx.fillStyle="#bae6fd";ctx.font="bold 13px system-ui";ctx.textAlign="center";
+ ctx.fillText(L("LN2 ≈77.4 K (تخطيطي)","LN2 ≈77.4 K (schematic)"),dx+dw/2,dy+dh+18);
+ // magnet coil + levitating disc (right)
+ const mx=w*0.72,my=h*0.66,mr=Math.min(95,w*0.17);
+ for(let ring=0;ring<3;ring++){ctx.strokeStyle=["#34d399","#7dd3fc","#a78bfa"][ring];ctx.lineWidth=3;
+  ctx.beginPath();ctx.ellipse(mx,my+ring*13,mr-ring*9,mr*0.3,0,0,7);ctx.stroke();}
+ // field lines
+ ctx.strokeStyle="rgba(167,139,250,.5)";ctx.lineWidth=1.6;
+ for(let i=-2;i<=2;i++){ctx.beginPath();
+  for(let s=0;s<=24;s++){const yy=my-s*(h*0.016);
+   const xx=mx+i*mr*0.32+Math.sin(time*0.002+s*0.3+i)*5*(s/24);
+   if(s===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();}
+ const bob=reduced?0:Math.sin(time*0.0022)*7;
+ const discY=my-h*0.34+bob;
+ const dg=ctx.createLinearGradient(mx-mr*0.55,0,mx+mr*0.55,0);
+ dg.addColorStop(0,"#1e293b");dg.addColorStop(0.5,"#7dd3fc");dg.addColorStop(1,"#1e293b");
+ ctx.fillStyle=dg;ctx.beginPath();ctx.ellipse(mx,discY,mr*0.55,mr*0.16,0,0,7);ctx.fill();
+ ctx.strokeStyle="rgba(186,230,253,.95)";ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle="#e0f2fe";ctx.fillText("YBCO · Tc≈92 K",mx,discY-mr*0.3);
+ ctx.fillStyle="#a9bedd";ctx.fillText(L("مغناطيس موصل فائق","Superconducting magnet"),mx,my+52);}
+let rafId=null;
+function heroLoop(t){drawHero(t);if(!reduced&&heroVisible&&!document.hidden)rafId=requestAnimationFrame(heroLoop);else rafId=null;}
+function startHero(){if(rafId===null)rafId=requestAnimationFrame(heroLoop);}
+if("IntersectionObserver" in window){new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;if(heroVisible)startHero();}).observe($("heroScene"));}
+
+/* ---------- pointer glow, tilt, scroll progress ---------- */
+const glow=$("mzGlow");let gx=-400,gy=-400,tx=-400,ty=-400,glowRaf=null,lastMove=0;
+function glowLoop(){gx+=(tx-gx)*0.12;gy+=(ty-gy)*0.12;
+ if(glow)glow.style.transform=`translate(${gx}px,${gy}px)`;
+ const settled=Math.abs(tx-gx)<0.5&&Math.abs(ty-gy)<0.5;
+ if(!reduced&&!document.hidden&&!(settled&&performance.now()-lastMove>400))glowRaf=requestAnimationFrame(glowLoop);
+ else glowRaf=null;}
+function wakeGlow(){if(glowRaf===null&&!reduced)glowRaf=requestAnimationFrame(glowLoop);}
+window.addEventListener("pointermove",ev=>{tx=ev.clientX-170;ty=ev.clientY-170;lastMove=performance.now();wakeGlow();
+ if(!reduced){const btn=$("sabBtn"),r=btn.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=ev.clientX-cx,dy=ev.clientY-cy,len=Math.hypot(dx,dy)||1;
+ btn.style.setProperty("--px",(dx/len*3)+"px");btn.style.setProperty("--py",(dy/len*3)+"px");}},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){wakeGlow();startHero();}});
+window.addEventListener("scroll",()=>{const d=document.documentElement;
+ const p=d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight);
+ $("mzScroll").style.width=(p*100)+"%";},{passive:true});
+if(window.matchMedia&&window.matchMedia("(pointer:fine)").matches&&!reduced){
+ document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("pointermove",ev=>{
+   const r=card.getBoundingClientRect();
+   const rx=((ev.clientY-r.top)/r.height-0.5)*-3,ry=((ev.clientX-r.left)/r.width-0.5)*3;
+   card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;});
+  card.addEventListener("pointerleave",()=>{card.style.transform="";});});}
+
+/* ---------- i18n ---------- */
+function applyLang(next){lang=next;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=lang==="ar"?"LAB 48 — مختبر هندسة التبريد العميق والموصلية الفائقة":"LAB 48 — Cryogenic Engineering & Superconductivity Lab";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-aria]").forEach(el=>{el.setAttribute("aria-label",lang==="ar"?el.dataset.arAria:el.dataset.enAria);});
+ document.querySelectorAll("[data-ar-ph]").forEach(el=>{el.placeholder=lang==="ar"?el.dataset.arPh:el.dataset.enPh;});
+ $("sabTitle").textContent=L("صابونة AI","Sabouna AI");
+ if(expMsgState)$("expMsg").textContent=L(expMsgState.ar,expMsgState.en);
+ renderChips();renderLog();computeAll();if(reduced)drawHero(1200);}
+$("langBtn").addEventListener("click",()=>{const next=lang==="ar"?"en":"ar";applyLang(next);
+ logEvent(next==="en"?"تم تبديل اللغة إلى الإنجليزية.":"تم تبديل اللغة إلى العربية.",
+          next==="en"?"Language switched to English.":"Language switched to Arabic.");});
+const skipLink=document.querySelector(".skip");
+if(skipLink)skipLink.addEventListener("click",()=>{const t=$("dashboard");if(t)t.focus();});
+
+/* ---------- inputs wiring ---------- */
+const MODULE_OF={car:"carnot",dew:"dewar",mli:"mli",liq:"liq",hx:"hx",sc:"sc",cool:"cool",csv:"csv"};
+function moduleOf(id){for(const k in MODULE_OF)if(id.startsWith(k))return MODULE_OF[k];return "lab";}
+document.querySelectorAll("input[type=number],select").forEach(el=>{
+ el.addEventListener("input",()=>computeAll());
+ el.addEventListener("change",()=>{computeAll();
+  logEvent(`تحديث مدخلات وحدة ${moduleOf(el.id)} وإعادة الحساب.`,`Module ${moduleOf(el.id)} inputs updated and recomputed.`);});});
+$("scMat").addEventListener("change",()=>{const m=MATS[$("scMat").value];
+ if(m){$("scTc").value=m.tc;$("scB20").value=m.b20;$("scJc0").value=m.jc0;}
+ computeAll();});
+["scTc","scB20","scJc0"].forEach(id=>{$(id).addEventListener("input",()=>{
+ const m=MATS[$("scMat").value];
+ if(m&&(Number($("scTc").value)!==m.tc||Number($("scB20").value)!==m.b20||Number($("scJc0").value)!==m.jc0)){
+  $("scMat").value="custom";computeAll();}});});
+$("dewFluid").addEventListener("change",()=>{const fl=FLUIDS[$("dewFluid").value];
+ if(fl)$("dewTc").value=fl.bp;computeAll();
+ logEvent("بُدّل سائل الديوار وزُومنت Tc لنقطة غليانه التقريبية.","Dewar fluid switched and Tc synced to its approximate boiling point.");});
+$("csvText").addEventListener("input",()=>{csvSynthetic=false;computeCsv();paintDashboard();});
+$("csvText").addEventListener("change",()=>{logEvent(csvError?"بيانات CSV مرفوضة بالتحقق الصارم.":"بيانات CSV مقبولة وحُسبت إحصاءاتها.",
+ csvError?"CSV data rejected by strict validation.":"CSV data accepted and statistics computed.");});
+$("csvSampleBtn").addEventListener("click",()=>{$("csvText").value=syntheticCsv();csvSynthetic=true;computeCsv();
+ logEvent("حُمّلت عينة CSV اصطناعية موسومة.","Labelled synthetic CSV sample loaded.");});
+$("csvClearBtn").addEventListener("click",()=>{$("csvText").value="";csvSynthetic=false;computeCsv();
+ logEvent("مُسحت بيانات CSV.","CSV data cleared.");});
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{drawDashChart();drawCsvChart();if(reduced)drawHero(1200);},150);});
+
+/* ---------- export ---------- */
+const EXPORT_DEFS=[
+ ["carnot",[["carTh","K"],["carTc","K"],["carTm","K"],["carQc","W"],["carEta","- (per stage)"]],
+  [["copC","-"],["copA","-"],["w","W"],["qrej","W"],["fom","-"],["lift","K"],["w1","W"],["w2","W"]]],
+ ["dewar",[["dewTh","K"],["dewTc","K"],["dewK","W/(m K)"],["dewAcs","m2"],["dewL","m"],["dewArad","m2"],["dewEps","- (each surface/shield)"],["dewN","- (whole number)"],["dewP","Pa"],["dewAlpha","W/(m2 Pa K)"],["dewInv","L"]],
+  [["qCond","W"],["qRad","W"],["qGas","W"],["qTot","W"],["kgDay","kg/day"],["lDay","L/day"],["days","day"],["share","%"],["tcDeviation","K"]]],
+ ["mli",[["mliTh","K"],["mliTc","K"],["mliKeff","uW/(m K)"],["mliA","m2"],["mliT1","mm"],["mliT2","mm"]],
+  [["q_t1","W"],["q_t2","W"],["flux_t1","W/m2"],["flux_t2","W/m2"],["R_t1","K/W"],["R_t2","K/W"],["ratio","-"],["change_pct","%"]]],
+ ["liq",[["liqH1","kJ/kg"],["liqH2","kJ/kg"],["liqHf","kJ/kg"],["liqHg","kJ/kg"],["liqR","J/(kg K)"],["liqT","K"],["liqP1","bar"],["liqP2","bar"],["liqEta","- (isothermal)"]],
+  [["y","%"],["qcold","kJ/kg"],["w","kJ/kg feed"],["wLiq","kJ/kg liquid"],["kgKwh","kg/kWh"],["ratio","-"],["pressureRatio","-"]]],
+ ["hx",[["hxTh","K"],["hxTc","K"],["hxCh","W/K"],["hxCc","W/K"],["hxUA","W/K"]],
+  [["ntu","-"],["cr","-"],["eps","-"],["q","W"],["thOut","K"],["tcOut","K"],["lmtd","K"],["qmax","W"],["dt1","K"],["dt2","K"]]],
+ ["sc",[["scTc","K"],["scB20","T"],["scJc0","A/mm2 (T=0,B=0 scale)"],["scTop","K"],["scBop","T"],["scArea","mm2 (superconductor only)"],["scL","H"],["scIop","A"]],
+  [["margin","K (to Tc, not Tcs)"],["bc2","T"],["bfrac","-"],["jc","A/mm2"],["ic","A (approx.)"],["load","-"],["eKJ","kJ"],["u","MJ/m3"]]],
+ ["cool",[["coolM","kg"],["coolCp","J/(kg K)"],["coolTs","K"],["coolTe","K"],["coolP","W (average)"],["coolUtil","- (latent fraction)"]],
+  [["eMJ","MJ"],["tH","h"],["rate","K/h"],["kg","kg"],["lit","L"],["dT","K"]]]];
+function numOrNull(raw){const s=String(raw).trim();if(s==="")return null;const v=Number(s);return isFinite(v)?v:null;}
+function exportRows(){const rows=[];
+ const push=(section,key,value,unit,source,valid)=>rows.push({section,key,value,unit,source,valid:!!valid});
+ push("metadata","lab","LAB 48 — Cryogenic Engineering & Superconductivity Lab","-","metadata",true);
+ push("metadata","developer","Developer Mortada / المطور مرتضى","-","metadata",true);
+ push("metadata","platform","MURTAZA ENGINEERING & TECHNOLOGY LABS","-","metadata",true);
+ push("metadata","exported_at",new Date().toISOString(),"-","metadata",true);
+ push("metadata","model_limits","Labelled simplified educational models only; not safety, pressure, oxygen/hydrogen, magnet-protection design or quench prediction. Dewar radiation: equal-emissivity surfaces/shields Qrad=sigma*A*(Th^4-Tc^4)/[(N+1)(2/eps-1)]. Liquefaction consistent only if h2>=hg and qcold>0. Cooldown LN2 quantity invalid below 77.36 K.","-","limits disclaimer",true);
+ push("metadata","raw_csv_points_included",false,"boolean","documented: fit A/t0 and constants included, raw points not included",true);
+ for(const[mod,ins,outs]of EXPORT_DEFS){
+  for(const[id,unit]of ins){const el=$(id);const v=numOrNull(el.value);
+   const mn=Number(el.min),mx=Number(el.max);
+   let valid=v!==null&&!el.classList.contains("invalid")&&v>=mn&&v<=mx;
+   if(id==="dewN"&&!(v!==null&&Number.isInteger(v)))valid=false;
+   push(mod,id,valid?v:null,unit,"user input",valid);}
+  if(mod==="carnot")push(mod,"mode",S.carnot?S.carnot.mode:null,"single|staged","computed",!!S.carnot);
+  if(mod==="dewar"){const code=$("dewFluid").value;const fl=FLUIDS[code];
+   push(mod,"fluid",fl?code:null,"fluid code","user input",!!fl);
+   if(fl){push(mod,"fluid_boiling_point_K",fl.bp,"K","labelled approximate constant",true);
+    push(mod,"fluid_hfg_J_per_kg",fl.hfg,"J/kg","labelled approximate constant",true);
+    push(mod,"fluid_rho_kg_per_m3",fl.rho,"kg/m3","labelled approximate constant",true);}}
+  if(mod==="liq")push(mod,"consistent",S.liq?!!S.liq.consistent:null,"boolean","computed consistency (h2>=hg and qcold>0)",!!S.liq);
+  if(mod==="hx")push(mod,"type",$("hxType").value,"counter|parallel","user input",true);
+  if(mod==="sc"){const mat=$("scMat").value;
+   push(mod,"material",mat,"material code","user input",true);
+   push(mod,"material_provenance",mat==="custom"?"custom user-edited values":"labelled approximate preset, unedited","-","provenance",true);
+   push(mod,"quench_risk",S.sc?!!S.sc.quenchRisk:null,"boolean","computed risk indicator only",!!S.sc);}
+  if(mod==="cool"){push(mod,"ln2_reachable",S.cool?!!S.cool.ln2Reachable:null,"boolean","computed (target >= 77.36 K)",!!S.cool);
+   push(mod,"ln2_hfg_J_per_kg",199000,"J/kg","labelled approximate constant",true);
+   push(mod,"ln2_rho_kg_per_m3",808,"kg/m3","labelled approximate constant",true);
+   push(mod,"ln2_boiling_point_K",77.36,"K","labelled approximate constant",true);}
+  const r=S[mod];
+  for(const[key,unit]of outs){const v=r?r[key]:null;
+   const valid=typeof v==="number"&&isFinite(v);
+   push(mod,key,valid?v:null,unit,"computed (labelled educational model)",valid);}}
+ const tbRaw=String($("csvTbath").value).trim();const tbVal=numOrNull(tbRaw);
+ const tbValid=tbVal!==null&&tbVal>=0&&tbVal<=399&&!$("csvTbath").classList.contains("invalid");
+ push("csv","synthetic_sample",!!csvSynthetic,"boolean","flag",true);
+ push("csv","csvTbath",tbValid?tbVal:null,"K","user input (assumed, not fitted)",tbValid);
+ if(csvStats){const units={n:"-",dur:"s",t0:"K",t1:"K",avg:"K/min",last:"K/min",tau:"s",rmse:"K",A:"K (amplitude at tStart)",tbath:"K",tStart:"s",tEnd:"s"};
+  for(const k of["n","dur","t0","t1","avg","last","tau","rmse","A","tbath","tStart","tEnd"]){
+   const v=csvStats[k];const valid=typeof v==="number"&&isFinite(v);
+   push("csv",k,valid?v:null,units[k],csvStats.synthetic?"computed from labelled synthetic sample":"computed from user CSV",valid);}}
+ else push("csv","status","no valid CSV data","-","strict validation",false);
+ for(const mod of["carnot","dewar","mli","liq","hx","sc","cool","csv"]){
+  const ws=(S.warnings&&S.warnings[mod])||[];
+  ws.forEach((m,i)=>push("warnings",mod+"_"+(i+1),m.en+" | "+m.ar,"-",m.err?"error reason":"warning/note",!m.err));}
+ return rows;}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function doExport(kind){try{const rows=exportRows();
+  if(kind==="csv"){const esc=v=>'"'+String(v===null?"":v).replace(/"/g,'""')+'"';
+   const csv="section,key,value,unit,source,valid\n"+rows.map(r=>[r.section,r.key,r.value,r.unit,r.source,r.valid].map(esc).join(",")).join("\n");
+   download("lab48-cryogenics-results.csv",csv,"text/csv");}
+  else{const payload={lab:"LAB 48 — Cryogenic Engineering & Superconductivity Lab",
+   developer:"Developer Mortada / المطور مرتضى",platform:"MURTAZA ENGINEERING & TECHNOLOGY LABS",
+   note:"Labelled simplified educational models; not safety/pressure/oxygen/magnet design.",
+   exportedAt:new Date().toISOString(),rows};
+   download("lab48-cryogenics-results.json",JSON.stringify(payload,null,2),"application/json");}
+  expMsgState={ar:"صُدّر "+kind.toUpperCase()+" بنجاح.",en:kind.toUpperCase()+" exported successfully."};
+  $("expMsg").textContent=L(expMsgState.ar,expMsgState.en);
+  logEvent("صُدّرت النتائج "+kind.toUpperCase()+".","Results exported as "+kind.toUpperCase()+".");
+ }catch(err){expMsgState={ar:"فشل التصدير — لم يُنشأ ملف. جرّب مجدداً.",en:"Export failed — no file was created. Try again."};
+  $("expMsg").textContent=L(expMsgState.ar,expMsgState.en);}}
+$("expCsvBtn").addEventListener("click",()=>doExport("csv"));
+$("expJsonBtn").addEventListener("click",()=>doExport("json"));
+/* ---------- Sabouna AI assistant ---------- */
+let sabHistory=[];
+const CHIPS=[["ما قيم لوحة التحكم الحالية؟","What are the current dashboard values?"],
+ ["اشرح وحدة الديوار والتبخر في المختبر","Explain the dewar and boil-off module in this lab"],
+ ["ما حدود نموذج هذا المختبر؟","What are this lab's model limits?"],
+ ["كيف أستخدم بيانات CSV في المختبر؟","How do I use the CSV data in this lab?"]];
+function renderChips(){$("sabChips").innerHTML="";
+ for(const[ar,en]of CHIPS){const b=document.createElement("button");b.type="button";b.className="chip";
+  b.textContent=L(ar,en);b.addEventListener("click",()=>askSabouna(b.textContent));$("sabChips").appendChild(b);}}
+function addMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;}
+function localAnswer(q){
+ const qlang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
+ const A=(ar,en)=>qlang==="ar"?ar:en;
+ const s=q.toLowerCase();
+ const word=(...ws)=>ws.some(w=>new RegExp("(^|[^a-z])"+w+"([^a-z]|$)").test(s));
+ const has=(...ws)=>ws.some(w=>s.includes(w));
+ const general=has("بشكل عام","شرح عام","عموماً","عموما","بصورة عامة","بصوره عامه","على العموم","عامة","عامه","in general","generally","general explanation","explain in general")
+   ||word("general","generally")
+   ||/(^|\s)(ال)?عام(\s|$|[؟?!.،])/.test(q);
+ // identity (natural Arabic + English)
+ if(/^\s*(مرحبا|مرحباً|السلام عليكم|هلا|hello|hi|hey)(\s+(sabouna|صابونة))?[\s!.؟?]*$/i.test(q)
+    ||has("من أنت","من انت","ما اسمك","اسمك","من صنعك","من طورك","من طوّرك")
+    ||word("who are you","what is your name","what's your name","who made you","who developed you"))
+  return A("أنا صابونة AI، مساعدة هذا المختبر، طوّرني المطور مرتضى. اسألني عن قيم اللوحة الحالية أو أي وحدة في المختبر.",
+           "I am Sabouna AI, this lab's assistant, developed by Developer Mortada. Ask me about the current dashboard values or any module in this lab.");
+ // general explanations go to the general service, for every module
+ if(general)return null;
+ const labCtx=has("مختبر","لوحة التحكم","الحالية","الحالي","الآن","قيم","وحدة","هذا المشروع","هنا في")
+   ||word("lab","dashboard","module","this project","in this lab");
+ const labStrict=has("مختبر","الصفحة","هذا المشروع","الأداة")
+   ||word("lab","dashboard","module","this lab","this project","this page","this tool","page","tool");
+ const moduleKw=has("ديوار","كارنو","عزل","إسالة","اسالة","مبادل","موصل","تبريد ابتدائي","التبريد الابتدائي")
+   ||word("dewar","carnot","mli","insulation","liquefaction","exchanger","recuperator","superconductor","cooldown","csv");
+ // units first (before CSV errors), restricted to lab context; a named module wins over the units list
+ const unitsKw=has("وحدات","الوحدة","وحدة")||word("units","unit");
+ const unitsBare=/^\s*(ما|ماهي|ما هي|شنو|شنهي|شنو هي)?\s*(ال)?وحدات\s*[؟?!.]*\s*$/.test(q)
+   ||/^\s*(what are the|what|which)?\s*units\s*[?.!]*\s*$/i.test(q)
+   ||has("الوحدات المستخدمة")||word("units used");
+ if(unitsKw&&!moduleKw&&(labStrict||has("هنا")||word("here")||unitsBare))
+  return A("وحدات المختبر: حرارة K، قدرة/تسرب W، تبخر لتر/يوم وكغ/يوم، keff بـµW/(m·K)، إنثالبي kJ/kg، ضغط bar، مجال T، تيار A، طاقة MJ/kJ، زمن h/s، ومعدل CSV بـK/min. كل مدخل موسوم بوحدته بجانبه.",
+           "Lab units: temperature K, power/leak W, boil-off L/day and kg/day, keff in µW/(m·K), enthalpy kJ/kg, pressure bar, field T, current A, energy MJ/kJ, time h/s, CSV rate K/min. Each input is labelled with its unit.");
+ const c=S.carnot,d=S.dewar,m=S.mli,l=S.liq,h=S.hx,sc=S.sc,co=S.cool;
+ // limits / safety of this lab
+ if(has("حدود سلامة","حدود النموذج","حدود المختبر","سلامة المختبر")||(labCtx&&(has("حدود","سلامة")||word("limits","safety"))))
+  return A("حدود المختبر: نماذج تعليمية مبسطة موسومة فقط — ليست تصميم سلامة أو ضغط أو أكسجين/هيدروجين أو حماية مغناطيس، ولا تنبؤ انهيار. H2 قابل للاشتعال وO2 يُغني الأكسجين والغاز يزيح الهواء؛ تنفيس قرب ضغط جوي ليس وعاءً مغلقاً. الخصائص تقريبية، وkeff وcp ومعامل الغاز قيم مستخدم، وإنثالبيات الإسالة مدخلات لا قيم سائل حقيقي.",
+           "Lab limits: labelled simplified educational models only — not safety, pressure, oxygen/hydrogen or magnet-protection design, and no quench prediction. H2 is flammable, O2 enriches oxygen, boil-off gas displaces air; venting near atmospheric pressure is not a sealed vessel. Properties are approximate; keff, cp and the gas coefficient are user values; liquefaction enthalpies are inputs, not real-fluid values.");
+ // export, restricted to lab/results context (export photo etc. goes general)
+ const exportKw=has("تصدير","أصدّر","اصدّر","أصدر","اصدر","صدّر")||word("export","exporting");
+ const exportCtx=has("نتائج","النتائج","مختبر","بيانات المختبر")||word("results","result","lab","dashboard","csv","json");
+ const exportBare=/^\s*(تصدير|export)\s*[؟?!.]*\s*$/i.test(q)
+   ||/^\s*(كيف|شلون)?\s*(أصدّر|اصدّر|أصدر|اصدر)(ه|ها)?\s*[؟?!.]*\s*$/.test(q);
+ if(exportKw&&(exportCtx||exportBare))
+  return A("للتصدير: زرّا CSV وJSON في قسم «تصدير النتائج» أسفل الصفحة — مدخلات ومخرجات ووحدات ومصدر وصلاحية لكل قيمة وتحذيرات وعلم العينة الاصطناعية وTbath دائماً.",
+           "To export: use the CSV and JSON buttons in the Export section at the bottom — inputs, outputs, units, source, per-value validity, warnings, and always the synthetic flag and Tbath.");
+ // CSV in lab
+ if(word("csv")||(labCtx&&has("بيانات")))
+  return A(`بيانات CSV: عمودان time_s,temp_K فقط، ٣–5000 نقطة عشرية صريحة (hex مرفوض)، أزمنة متزايدة وحرارة في (0,400] K، وTbath مطلوبة. ${csvStats?`الحالي: ${csvStats.n} نقطة، معدل متوسط ${fmt(csvStats.avg,3)} K/min، τ=${fmt(csvStats.tau,1)} s، A عند t0=${fmt(csvStats.A,2)} K${csvStats.synthetic?" (عينة اصطناعية موسومة)":""}.`:"لا بيانات صالحة حالياً — راجع تحذير وحدة CSV."} Tbath مفترضة لا مُلاءمة، والانحدار مقيّس بالمدة ضد الفيض.`,
+           `CSV data: two columns time_s,temp_K only, 3–5000 plain-decimal points (hex rejected), increasing times, temperatures in (0,400] K, Tbath required. ${csvStats?`Current: ${csvStats.n} points, average rate ${fmt(csvStats.avg,3)} K/min, τ=${fmt(csvStats.tau,1)} s, A at t0=${fmt(csvStats.A,2)} K${csvStats.synthetic?" (labelled synthetic sample)":""}.`:"No valid data currently — see the CSV module warning."} Tbath is assumed, not fitted, and the regression is duration-scaled against overflow.`);
+ // dewar / boil-off (boil alone, e.g. eggs, must not hijack)
+ if(has("ديوار","تبخر")||word("dewar","boil-off","boil off"))
+  return d?A(`الديوار الآن: تسرب كلي ${fmt(d.qTot,4)} W (توصيل ${fmt(d.qCond,4)}، إشعاع سطوح/دروع متساوية ε ${fmt(d.qRad,4)}، غاز مبسّط ${fmt(d.qGas,4)})، تبخر ${fmt(d.lDay,3)} لتر/يوم، نفاد خطي بعد ${fmt(d.days,1)} يوم بلا heel/ullage. الصيغة Qrad=σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)].`,
+             `Dewar now: total leak ${fmt(d.qTot,4)} W (conduction ${fmt(d.qCond,4)}, equal-ε surfaces/shields radiation ${fmt(d.qRad,4)}, simplified gas ${fmt(d.qGas,4)}), boil-off ${fmt(d.lDay,3)} L/day, linear depletion in ${fmt(d.days,1)} days with no heel/ullage. Formula Qrad=σA(Th⁴−Tc⁴)/[(N+1)(2/ε−1)].`)
+         :A("وحدة الديوار غير صالحة حالياً — راجع التحذير تحتها.","The dewar module is currently invalid — see its warning.");
+ // MLI / insulation
+ if(has("عزل")||word("mli","insulation"))
+  return m?A(`MLI الآن: Q1=${fmt(m.q_t1,4)} W عند t1 وQ2=${fmt(m.q_t2,4)} W عند t2 بkeff نفسها، flux_t1=${fmt(m.flux_t1,4)} W/m²، R_t1=${fmt(m.R_t1,2)} K/W، تغير ${fmt(m.change_pct,2)}%. مستقل عن الديوار ولا يُجمع معه؛ keff لا تمثل كل الظروف.`,
+             `MLI now: Q1=${fmt(m.q_t1,4)} W at t1 and Q2=${fmt(m.q_t2,4)} W at t2 at the same keff, flux_t1=${fmt(m.flux_t1,4)} W/m², R_t1=${fmt(m.R_t1,2)} K/W, change ${fmt(m.change_pct,2)}%. Independent of the dewar, not added to it; keff does not represent all conditions.`)
+         :A("وحدة MLI غير صالحة حالياً.","The MLI module is currently invalid.");
+ // liquefaction / Joule-Thomson
+ if(has("إسالة","اسالة","جول","طومسون")||word("liquefaction","joule-thomson","joule thomson","linde"))
+  return l?(l.consistent
+    ?A(`الإسالة المبسطة الآن: كسر سائل ${fmt(l.y,2)}%، qcold=${fmt(l.qcold,2)} kJ/kg، عمل ضغط متساوي حرارة ${fmt(l.w,1)} kJ/kg تغذية، ${fmt(l.kgKwh,4)} kg/kWh. h2 بخار رجوع خارج المجدد ويتطلب الاتساق h2≥hg وqcold>0؛ لا ادعاء قيم سائل حقيقي.`,
+       `Simplified liquefaction now: liquid fraction ${fmt(l.y,2)}%, qcold=${fmt(l.qcold,2)} kJ/kg, isothermal compression work ${fmt(l.w,1)} kJ/kg feed, ${fmt(l.kgKwh,4)} kg/kWh. h2 is return vapour leaving the recuperator; consistency requires h2≥hg and qcold>0; no real-fluid values claimed.`)
+    :A(`تحذير: دورة الإسالة غير متسقة حالياً (h2<hg أو qcold≤0) فأُبطلت y وkg/kWh في اللوحة والتصدير. qcold=${fmt(l.qcold,2)} kJ/kg وw=${fmt(l.w,1)} kJ/kg للشرح فقط. صحّح h2 (بخار رجوع خارج المجدد، ≥hg) أو h1.`,
+       `Warning: the liquefaction cycle is currently inconsistent (h2<hg or qcold≤0), so y and kg/kWh are invalidated in the dashboard and export. qcold=${fmt(l.qcold,2)} kJ/kg and w=${fmt(l.w,1)} kJ/kg are for explanation only. Fix h2 (return vapour leaving the recuperator, ≥hg) or h1.`))
+         :A("وحدة الإسالة غير صالحة حالياً — راجع تحذيرها.","The liquefaction module is currently invalid — see its warning.");
+ // exchanger
+ if(has("مبادل","مجدد","فعالية")||word("exchanger","recuperator","ntu","lmtd"))
+  return h?A(`المبادل الآن: ε=${fmt(h.eps,4)}، NTU=${fmt(h.ntu,3)}، Q=${fmt(h.q,1)} W، خروج ساخن ${fmt(h.thOut,2)} K وبارد ${fmt(h.tcOut,2)} K، LMTD=${fmt(h.lmtd,3)} K.`,
+             `Exchanger now: ε=${fmt(h.eps,4)}, NTU=${fmt(h.ntu,3)}, Q=${fmt(h.q,1)} W, hot outlet ${fmt(h.thOut,2)} K, cold outlet ${fmt(h.tcOut,2)} K, LMTD=${fmt(h.lmtd,3)} K.`)
+         :A("وحدة المبادل غير صالحة حالياً.","The exchanger module is currently invalid.");
+ // superconductor / critical current (general superconductivity explanation goes remote)
+ if(!general&&(has("موصل","تيار حرج","التيار الحرج","انهيار","مغناطيس")||word("superconductor","critical current","quench","magnet","ic")))
+  return sc?A(`الموصل الفائق الآن (تقريبات موسومة): هامش إلى Tc ${fmt(sc.margin,2)} K (ليس Tcs)، Bc2(T)≈${fmt(sc.bc2,2)} T، Ic≈${fmt(sc.ic,1)} A، نسبة حمل ${fmt(sc.load,3)}، طاقة مخزنة ${fmt(sc.eKJ,2)} kJ${sc.quenchRisk?" — تحذير انهيار: التيار عند/فوق Ic أو Ic صفر مع I>0":""}. Jc0 مقياس T=0/B=0 وA موصل فائق وحده.`,
+              `Superconductor now (labelled approximations): margin to Tc ${fmt(sc.margin,2)} K (not Tcs), Bc2(T)≈${fmt(sc.bc2,2)} T, Ic≈${fmt(sc.ic,1)} A, load ratio ${fmt(sc.load,3)}, stored energy ${fmt(sc.eKJ,2)} kJ${sc.quenchRisk?" — quench warning: current at/above Ic, or Ic is zero with I>0":""}. Jc0 is a T=0/B=0 scale and A is superconductor only.`)
+         :A("وحدة الموصل الفائق غير صالحة حالياً.","The superconductor module is currently invalid.");
+ // cooldown
+ if(has("تبريد ابتدائي","التبريد الابتدائي","تبريد أولي","التبريد الأولي")||word("cooldown"))
+  return co?A(`التبريد الابتدائي التقديري الآن: طاقة ${fmt(co.eMJ,3)} MJ، زمن ${fmt(co.tH,2)} h، نيتروجين سائل ${co.kg===null?"غير قابل بالهدف دون 77.36K — LN2 وحده لا يبلغه":fmt(co.lit,1)+" لتر"}. ηuse كسر حرارة كامنة نافع وPnet متوسط.`,
+              `Estimated cooldown now: energy ${fmt(co.eMJ,3)} MJ, time ${fmt(co.tH,2)} h, liquid nitrogen ${co.kg===null?"not reachable for a target below 77.36 K — LN2 alone cannot reach it":fmt(co.lit,1)+" L"}. ηuse is the useful latent-heat fraction and Pnet is an average.`)
+         :A("وحدة التبريد الابتدائي غير صالحة حالياً.","The cooldown module is currently invalid.");
+ // Carnot / COP in lab (general Carnot explanation goes remote)
+ if(!general&&(has("كارنو")||word("carnot","cop")))
+  return c?A(`كارنو الآن (${c.mode==="staged"?"مرحلتان":"مرحلة واحدة"}، ηrel=${fmt(c.eta,3)} لكل مرحلة): COPc=${fmt(c.copC,4)}، COP فعلي=${fmt(c.copA,4)}، قدرة إدخال ${fmt(c.w,2)} W، FOM=${fmt(c.fom,3)}.`,
+             `Carnot now (${c.mode==="staged"?"two-stage":"single-stage"}, ηrel=${fmt(c.eta,3)} per stage): COPc=${fmt(c.copC,4)}, actual COP=${fmt(c.copA,4)}, input power ${fmt(c.w,2)} W, FOM=${fmt(c.fom,3)}.`)
+         :A("وحدة كارنو غير صالحة حالياً.","The Carnot module is currently invalid.");
+ // how to use, restricted to lab context (phone etc. goes general); Iraqi شلون included
+ const useKw=has("أستخدم","استخدم","أستعمل","استعمل","استخدام","الاستخدام")
+   ||word("how to use","how do i use","how can i use");
+ const useCtx=has("مختبر","الصفحة","الأداة","هذا المشروع")
+   ||word("lab","dashboard","module","this lab","this project","this page","this tool","page","tool");
+ const useBare=/^\s*(كيف|شلون)?\s*(أستخدم|استخدم|أستعمل|استعمل)(ه|ها)?\s*(هذا|هذه)?\s*[؟?!.]*\s*$/.test(q)
+   ||/^\s*طريقة الاستخدام\s*[؟?!.]*\s*$/.test(q)
+   ||/^\s*how (to|do i|can i) use( this| it)?\s*[?.!]*\s*$/i.test(q);
+ if(useKw&&(useCtx||useBare))
+  return A("طريقة الاستخدام: عدّل مدخلات أي وحدة فتتحدث مخرجاتها ولوحة التحكم والرسم فوراً؛ اقرأ التحذيرات وحدود كل نموذج؛ الصق CSV تبريد في الوحدة ٨؛ وصدّر النتائج CSV/JSON من الأسفل. بدّل اللغة من زر الأعلى.",
+           "How to use: edit any module's inputs and its outputs, the dashboard and the chart update immediately; read each model's warnings and limits; paste cooldown CSV in module 8; export CSV/JSON at the bottom. Switch language with the top button.");
+ if(labCtx&&(has("قيم","لوحة")||word("dashboard","values")))
+  return A(`لوحة التحكم الآن: COP كارنو ${c?fmt(c.copC,4):"—"}، COP فعلي ${c?(c.mode==="staged"?"مرحلتان ":"مرحلة واحدة ")+fmt(c.copA,4):"—"}، تسرب ديوار ${d?fmt(d.qTot,4):"—"} W، تبخر ${d?fmt(d.lDay,3):"—"} لتر/يوم، كسر سائل ${l&&l.y!==null?fmt(l.y,2)+"%":"غير صالح"}، فعالية مبادل ${h?fmt(h.eps,4):"—"}، Ic تقريبي ${sc?fmt(sc.ic,1):"—"} A، زمن تبريد ابتدائي تقديري ${co?fmt(co.tH,2):"—"} h.`,
+           `Dashboard now: Carnot COP ${c?fmt(c.copC,4):"—"}, actual COP ${c?(c.mode==="staged"?"two-stage ":"single-stage ")+fmt(c.copA,4):"—"}, dewar leak ${d?fmt(d.qTot,4):"—"} W, boil-off ${d?fmt(d.lDay,3):"—"} L/day, liquid fraction ${l&&l.y!==null?fmt(l.y,2)+"%":"invalid"}, exchanger effectiveness ${h?fmt(h.eps,4):"—"}, approx. Ic ${sc?fmt(sc.ic,1):"—"} A, estimated cooldown ${co?fmt(co.tH,2):"—"} h.`);
+ return null;}
+async function askSabouna(text){const q=String(text||"").trim();if(!q)return false;
+ const qlang=/[\u0600-\u06FF]/.test(q)?"ar":"en";
+ const A=(ar,en)=>qlang==="ar"?ar:en;
+ if(sabBusy){const localBusy=localAnswer(q);
+  if(localBusy!==null){addMsg(q,"me");addMsg(localBusy,"sab");
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:localBusy});
+   sabHistory=sabHistory.slice(-10);return true;}
+  addMsg(A("صابونة مشغولة بإجابة سابقة — انتظر لحظة ثم أعد الإرسال؛ نصك محفوظ في خانة الإدخال ولم يُحذف.",
+           "Sabouna is busy with a previous answer — wait a moment and send again; your text is kept in the input box and was not deleted."),"sab");
+  return false;}
+ addMsg(q,"me");
+ const local=localAnswer(q);
+ if(local!==null){addMsg(local,"sab");
+  sabHistory.push({role:"user",content:q},{role:"assistant",content:local});
+  sabHistory=sabHistory.slice(-10);return true;}
+ sabBusy=true;
+ const sendBtn=document.querySelector("#sabForm button[type=submit]");
+ if(sendBtn)sendBtn.disabled=true;
+ const thinking=addMsg(A("صابونة تفكر…","Sabouna is thinking…"),"sab");
+ const ctrl=("AbortController" in window)?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+ try{const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",
+   headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
+   body:JSON.stringify({message:q,project:"LAB 48 — Cryogenic Engineering & Superconductivity Lab",lang:qlang,history:sabHistory.slice(-10)})});
+  const data=await res.json().catch(()=>null);
+  if(res.ok&&data&&typeof data.reply==="string"&&data.reply.trim()){
+   thinking.textContent=data.reply;
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});
+   sabHistory=sabHistory.slice(-10);}
+  else thinking.textContent=A("خدمة صابونة العامة غير متاحة الآن — جرّب سؤالاً عن المختبر أو أعد المحاولة لاحقاً.",
+      "Sabouna's general service is unavailable right now — try a lab question or retry later.");
+ }catch(err){thinking.textContent=(err&&err.name==="AbortError")
+   ?A("انتهت مهلة خدمة صابونة العامة (٢٠ ثانية) — لا إجابة مُزيّفة؛ أسئلة المختبر المحلية ما زالت تعمل.",
+      "Sabouna's general service timed out (20 s) — no faked answer; local lab questions still work.")
+   :A("تعذّر الاتصال بخدمة صابونة العامة — لا إجابة مُزيّفة؛ أسئلة المختبر المحلية ما زالت تعمل.",
+     "Could not reach Sabouna's general service — no faked answer; local lab questions still work.");
+ }finally{if(timer)clearTimeout(timer);sabBusy=false;if(sendBtn)sendBtn.disabled=false;}return true;}
+function closeSab(){const p=$("sabPanel");p.classList.remove("open");
+ $("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel");const open=p.classList.toggle("open");
+ $("sabBtn").setAttribute("aria-expanded",String(open));if(open)$("sabInput").focus();});
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+$("sabForm").addEventListener("submit",ev=>{ev.preventDefault();
+ const v=$("sabInput").value;
+ if(sabBusy&&v.trim()&&localAnswer(v.trim())===null){askSabouna(v);return;}
+ $("sabInput").value="";askSabouna(v);});
+
+/* ---------- init ---------- */
+$("csvText").value=syntheticCsv();csvSynthetic=true;
+renderChips();computeAll();startHero();
+logEvent("فُتح المختبر وحُسبت المؤشرات من المدخلات الافتراضية؛ عينة CSV اصطناعية موسومة محمّلة.",
+ "Lab opened and indicators computed from default inputs; labelled synthetic CSV sample loaded.");
+</script>
+</body>
+</html>
